@@ -186,10 +186,25 @@ pipeline {
 
             // Send email
             script {
-                def statusColor  = currentBuild.currentResult == 'SUCCESS' ? '#16a34a' : (currentBuild.currentResult == 'UNSTABLE' ? '#d97706' : '#dc2626')
-                def statusBadge  = currentBuild.currentResult == 'SUCCESS' ? '#dcfce7' : (currentBuild.currentResult == 'UNSTABLE' ? '#fef9c3' : '#fee2e2')
-                def statusText   = currentBuild.currentResult == 'SUCCESS' ? '#15803d' : (currentBuild.currentResult == 'UNSTABLE' ? '#92400e' : '#991b1b')
-                def statusIcon   = currentBuild.currentResult == 'SUCCESS' ? '✅ PASSED' : (currentBuild.currentResult == 'UNSTABLE' ? '⚠️ UNSTABLE' : '❌ FAILED')
+                // Parse test counts from testng-results.xml
+                def total = 0, passed = 0, failed = 0, skipped = 0
+                def xmlFile = 'target/surefire-reports/testng-results.xml'
+                if (fileExists(xmlFile)) {
+                    def xmlContent = readFile(xmlFile)
+                    def totalMatch   = xmlContent =~ /total="(\d+)"/
+                    def passedMatch  = xmlContent =~ /passed="(\d+)"/
+                    def failedMatch  = xmlContent =~ /failed="(\d+)"/
+                    def skippedMatch = xmlContent =~ /skipped="(\d+)"/
+                    if (totalMatch)   total   = totalMatch[0][1].toInteger()
+                    if (passedMatch)  passed  = passedMatch[0][1].toInteger()
+                    if (failedMatch)  failed  = failedMatch[0][1].toInteger()
+                    if (skippedMatch) skipped = skippedMatch[0][1].toInteger()
+                }
+
+                def statusBadge = currentBuild.currentResult == 'SUCCESS'  ? '#dcfce7' : (currentBuild.currentResult == 'UNSTABLE' ? '#fef9c3' : '#fee2e2')
+                def statusText  = currentBuild.currentResult == 'SUCCESS'  ? '#15803d' : (currentBuild.currentResult == 'UNSTABLE' ? '#92400e' : '#991b1b')
+                def statusIcon  = currentBuild.currentResult == 'SUCCESS'  ? '✓ Passed' : (currentBuild.currentResult == 'UNSTABLE' ? 'Still Unstable' : '✗ Failed')
+
                 emailext(
                     from: 'UrbanMoney QA <mytested784@gmail.com>',
                     to: 'testq3222@gmail.com',
@@ -199,144 +214,114 @@ pipeline {
                     body: """<!DOCTYPE html>
 <html>
 <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"></head>
-<body style="margin:0;padding:0;background:#0f0a1e;font-family:'Segoe UI',Arial,sans-serif;">
-<table width="100%" cellpadding="0" cellspacing="0" style="background:#0f0a1e;padding:32px 0;">
+<body style="margin:0;padding:0;background:#f4f4f8;font-family:'Segoe UI',Arial,sans-serif;">
+<table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f8;padding:32px 0;">
   <tr><td align="center">
-    <table width="620" cellpadding="0" cellspacing="0" style="background:#1a1033;border-radius:12px;overflow:hidden;box-shadow:0 8px 32px rgba(107,47,186,0.4);">
-
-      <!-- TOP GRADIENT BAR -->
-      <tr>
-        <td style="height:4px;background:linear-gradient(90deg,#6B2FBA,#D946A8);"></td>
-      </tr>
+    <table width="600" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
 
       <!-- HEADER -->
       <tr>
-        <td style="padding:28px 36px 24px;">
+        <td style="background:linear-gradient(135deg,#6B2FBA 0%,#9333ea 60%,#7c3aed 100%);padding:28px 32px 24px;">
           <table width="100%" cellpadding="0" cellspacing="0">
             <tr>
               <td>
-                <div style="font-size:11px;color:#8b5cf6;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;">UrbanMoney QA Automation</div>
-                <div style="font-size:22px;font-weight:700;color:#f3f0ff;letter-spacing:0.3px;">Test Execution Report</div>
+                <div style="display:inline-block;background:rgba(255,255,255,0.2);color:#fff;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:14px;">🚀 UrbanMoney QA</div>
+                <div style="font-size:26px;font-weight:800;color:#ffffff;margin-bottom:6px;">Test Execution Report</div>
+                <div style="font-size:13px;color:rgba(255,255,255,0.8);">${env.JOB_NAME}</div>
               </td>
               <td align="right" valign="top">
-                <div style="display:inline-block;background:${statusBadge};color:${statusText};font-size:13px;font-weight:700;padding:6px 16px;border-radius:20px;border:1px solid ${statusColor};">
-                  ${statusIcon}
-                </div>
+                <div style="background:${statusBadge};color:${statusText};font-size:12px;font-weight:700;padding:6px 14px;border-radius:20px;margin-bottom:8px;white-space:nowrap;">${statusIcon}</div>
+                <div style="color:rgba(255,255,255,0.7);font-size:12px;text-align:right;">Build #${env.BUILD_NUMBER}</div>
               </td>
             </tr>
           </table>
         </td>
       </tr>
 
-      <!-- DIVIDER -->
-      <tr><td style="padding:0 36px;"><div style="height:1px;background:linear-gradient(90deg,#6B2FBA44,#D946A844);"></div></td></tr>
-
-      <!-- BUILD INFO GRID -->
+      <!-- STATS -->
       <tr>
-        <td style="padding:24px 36px 8px;">
-          <table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;">
-
+        <td style="padding:28px 32px 20px;">
+          <table width="100%" cellpadding="0" cellspacing="0">
             <tr>
-              <td width="50%" style="padding:8px 12px 8px 0;vertical-align:top;">
-                <div style="color:#7c3aed;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Job</div>
-                <div style="color:#e9d5ff;font-weight:600;">${env.JOB_NAME}</div>
+              <td style="text-align:center;padding:16px 6px;background:#f8f7ff;border-radius:10px;border:1px solid #ede9fe;">
+                <div style="font-size:22px;margin-bottom:4px;">✏️</div>
+                <div style="font-size:28px;font-weight:800;color:#6B2FBA;">${total}</div>
+                <div style="font-size:10px;color:#6b7280;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px;">TOTAL</div>
               </td>
-              <td width="50%" style="padding:8px 0 8px 12px;vertical-align:top;">
-                <div style="color:#7c3aed;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Build</div>
-                <div style="color:#e9d5ff;font-weight:600;">#${env.BUILD_NUMBER}</div>
+              <td width="8px"></td>
+              <td style="text-align:center;padding:16px 6px;background:#f0fdf4;border-radius:10px;border:1px solid #bbf7d0;">
+                <div style="font-size:22px;margin-bottom:4px;">✅</div>
+                <div style="font-size:28px;font-weight:800;color:#16a34a;">${passed}</div>
+                <div style="font-size:10px;color:#6b7280;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px;">PASSED</div>
+              </td>
+              <td width="8px"></td>
+              <td style="text-align:center;padding:16px 6px;background:#fff5f5;border-radius:10px;border:1px solid #fecaca;">
+                <div style="font-size:22px;margin-bottom:4px;">❌</div>
+                <div style="font-size:28px;font-weight:800;color:#dc2626;">${failed}</div>
+                <div style="font-size:10px;color:#6b7280;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px;">FAILED</div>
+              </td>
+              <td width="8px"></td>
+              <td style="text-align:center;padding:16px 6px;background:#fffbeb;border-radius:10px;border:1px solid #fde68a;">
+                <div style="font-size:22px;margin-bottom:4px;">⏭️</div>
+                <div style="font-size:28px;font-weight:800;color:#d97706;">${skipped}</div>
+                <div style="font-size:10px;color:#6b7280;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-top:4px;">SKIPPED</div>
               </td>
             </tr>
+          </table>
+        </td>
+      </tr>
 
-            <tr><td colspan="2" style="padding:0;"><div style="height:1px;background:#2d1f4e;margin:4px 0;"></div></td></tr>
-
+      <!-- INFO ROWS -->
+      <tr>
+        <td style="padding:0 32px 20px;">
+          <table width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;border:1px solid #e9e9f0;border-radius:8px;overflow:hidden;">
             <tr>
-              <td width="50%" style="padding:8px 12px 8px 0;vertical-align:top;">
-                <div style="color:#7c3aed;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Suite</div>
-                <div style="color:#e9d5ff;font-weight:600;">${params.SUITE_XML}</div>
-              </td>
-              <td width="50%" style="padding:8px 0 8px 12px;vertical-align:top;">
-                <div style="color:#7c3aed;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Run Mode</div>
-                <div style="color:#e9d5ff;font-weight:600;">${params.RUN_MODE}</div>
-              </td>
+              <td style="padding:12px 16px;color:#6b7280;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#fafafa;width:38%;border-bottom:1px solid #e9e9f0;">🌐 ENVIRONMENT</td>
+              <td style="padding:12px 16px;color:#1f2937;font-weight:600;text-align:right;border-bottom:1px solid #e9e9f0;">${params.ENV.toUpperCase()}</td>
             </tr>
-
-            <tr><td colspan="2" style="padding:0;"><div style="height:1px;background:#2d1f4e;margin:4px 0;"></div></td></tr>
-
             <tr>
-              <td width="50%" style="padding:8px 12px 8px 0;vertical-align:top;">
-                <div style="color:#7c3aed;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Browser</div>
-                <div style="color:#e9d5ff;font-weight:600;">${params.BROWSER}&nbsp;&nbsp;<span style="background:#2d1f4e;color:#a78bfa;font-size:11px;padding:2px 8px;border-radius:10px;">${params.HEADLESS ? 'Headless' : 'UI'}</span></div>
-              </td>
-              <td width="50%" style="padding:8px 0 8px 12px;vertical-align:top;">
-                <div style="color:#7c3aed;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Environment</div>
-                <div style="color:#e9d5ff;font-weight:600;">${params.ENV.toUpperCase()}</div>
-              </td>
+              <td style="padding:12px 16px;color:#6b7280;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#fafafa;border-bottom:1px solid #e9e9f0;">🖥️ BROWSER</td>
+              <td style="padding:12px 16px;color:#1f2937;font-weight:600;text-align:right;border-bottom:1px solid #e9e9f0;">${params.BROWSER}</td>
             </tr>
-
-            <tr><td colspan="2" style="padding:0;"><div style="height:1px;background:#2d1f4e;margin:4px 0;"></div></td></tr>
-
             <tr>
-              <td width="50%" style="padding:8px 12px 8px 0;vertical-align:top;">
-                <div style="color:#7c3aed;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Duration</div>
-                <div style="color:#e9d5ff;font-weight:600;">${currentBuild.durationString}</div>
-              </td>
-              <td width="50%" style="padding:8px 0 8px 12px;vertical-align:top;">
-                <div style="color:#7c3aed;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:4px;">Status</div>
-                <div style="color:${statusColor};font-weight:700;">${currentBuild.currentResult}</div>
-              </td>
+              <td style="padding:12px 16px;color:#6b7280;font-weight:600;font-size:11px;letter-spacing:1px;text-transform:uppercase;background:#fafafa;">📋 SUITE</td>
+              <td style="padding:12px 16px;color:#1f2937;font-weight:600;text-align:right;">${params.SUITE_XML}</td>
             </tr>
-
           </table>
         </td>
       </tr>
 
       <!-- BUTTONS -->
       <tr>
-        <td style="padding:20px 36px 28px;">
-          <table cellpadding="0" cellspacing="0">
+        <td style="padding:8px 32px 28px;">
+          <table cellpadding="0" cellspacing="0" width="100%">
             <tr>
-              <td style="padding-right:10px;">
-                <a href="${env.BUILD_URL}" style="display:inline-block;background:linear-gradient(135deg,#6B2FBA,#8b5cf6);color:#fff;padding:11px 22px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;">
-                  View Build
-                </a>
+              <td style="padding-right:8px;" width="50%">
+                <a href="${env.BUILD_URL}Allure_Report/" style="display:block;text-align:center;background:linear-gradient(135deg,#6B2FBA,#9333ea);color:#fff;padding:13px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;">📊 View Allure Report</a>
               </td>
-              <td style="padding-right:10px;">
-                <a href="${env.BUILD_URL}Allure_Report/" style="display:inline-block;background:linear-gradient(135deg,#D946A8,#f472b6);color:#fff;padding:11px 22px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;">
-                  Allure Report
-                </a>
-              </td>
-              <td>
-                <a href="${env.BUILD_URL}testReport/" style="display:inline-block;background:#2d1f4e;color:#c4b5fd;padding:11px 22px;border-radius:8px;text-decoration:none;font-size:13px;font-weight:700;border:1px solid #6B2FBA;">
-                  TestNG Results
-                </a>
+              <td width="50%">
+                <a href="${env.BUILD_URL}" style="display:block;text-align:center;background:#ffffff;color:#6B2FBA;padding:12px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;border:2px solid #6B2FBA;">🔗 View Jenkins Build</a>
               </td>
             </tr>
           </table>
         </td>
       </tr>
-
-      <!-- DIVIDER -->
-      <tr><td style="padding:0 36px;"><div style="height:1px;background:linear-gradient(90deg,#6B2FBA44,#D946A844);"></div></td></tr>
 
       <!-- FOOTER -->
       <tr>
-        <td style="padding:16px 36px;">
+        <td style="padding:16px 32px 20px;border-top:1px solid #f0f0f5;">
           <table width="100%" cellpadding="0" cellspacing="0">
             <tr>
               <td>
-                <div style="font-size:11px;color:#6b7280;">Powered by Jenkins &amp; Selenium &nbsp;·&nbsp; ${new Date().format('dd MMM yyyy, hh:mm a')}</div>
+                <div style="font-size:10px;color:#9ca3af;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;">AUTOMATED BY</div>
+                <div style="font-size:15px;font-weight:700;color:#1f2937;">Amit Agarwal</div>
               </td>
               <td align="right">
-                <div style="font-size:10px;color:#c4b5fd;font-weight:600;">UrbanMoney QA Automation</div>
+                <div style="font-size:11px;color:#6B2FBA;font-weight:600;">UrbanMoney QA Automation</div>
               </td>
             </tr>
           </table>
         </td>
-      </tr>
-
-      <!-- BOTTOM GRADIENT BAR -->
-      <tr>
-        <td style="height:4px;background:linear-gradient(90deg,#6B2FBA,#D946A8);border-radius:0 0 8px 8px;"></td>
       </tr>
 
     </table>
