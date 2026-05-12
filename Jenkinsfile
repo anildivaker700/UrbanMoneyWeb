@@ -201,6 +201,7 @@ pipeline {
                     if (skippedMatch) skipped = skippedMatch[0][1].toInteger()
                 }
 
+                def buildUrl    = "http://10.0.3.33:8080/job/${env.JOB_NAME}/${env.BUILD_NUMBER}/"
                 def statusBadge = currentBuild.currentResult == 'SUCCESS'  ? '#dcfce7' : (currentBuild.currentResult == 'UNSTABLE' ? '#fef9c3' : '#fee2e2')
                 def statusText  = currentBuild.currentResult == 'SUCCESS'  ? '#15803d' : (currentBuild.currentResult == 'UNSTABLE' ? '#92400e' : '#991b1b')
                 def statusIcon  = currentBuild.currentResult == 'SUCCESS'  ? '✓ Passed' : (currentBuild.currentResult == 'UNSTABLE' ? 'Still Unstable' : '✗ Failed')
@@ -297,10 +298,10 @@ pipeline {
           <table cellpadding="0" cellspacing="0" width="100%">
             <tr>
               <td style="padding-right:8px;" width="50%">
-                <a href="${env.BUILD_URL}Allure_Report/" style="display:block;text-align:center;background:linear-gradient(135deg,#6B2FBA,#9333ea);color:#fff;padding:13px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;">📊 View Allure Report</a>
+                <a href="${buildUrl}Allure_Report/" style="display:block;text-align:center;background:linear-gradient(135deg,#6B2FBA,#9333ea);color:#fff;padding:13px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;">📊 View Allure Report</a>
               </td>
               <td width="50%">
-                <a href="${env.BUILD_URL}" style="display:block;text-align:center;background:#ffffff;color:#6B2FBA;padding:12px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;border:2px solid #6B2FBA;">🔗 View Jenkins Build</a>
+                <a href="${buildUrl}" style="display:block;text-align:center;background:#ffffff;color:#6B2FBA;padding:12px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;border:2px solid #6B2FBA;">🔗 View Jenkins Build</a>
               </td>
             </tr>
           </table>
