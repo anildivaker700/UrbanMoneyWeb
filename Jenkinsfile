@@ -67,7 +67,7 @@ pipeline {
             steps {
                 checkout([
                     $class: 'GitSCM',
-                    branches: [[name: '*/main']],
+                    branches: [[name: '*/master']],
                     userRemoteConfigs: [[
                         url: 'https://gitlab.com/urbanmoney-group/UrbanMoney-project.git',
                         credentialsId: 'gitlab-credentials'
