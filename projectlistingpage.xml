@@ -1,0 +1,16 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="SuiteForProjectPageListing">
+<parameter name="browser" value="${browser}"/>
+
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+        </listeners>
+  <test name="ProjectPageListing">
+    <classes>
+    <class name="squareyards.ProjectPageListingTest"/>
+</classes>
+  </test>
+  
+</suite>

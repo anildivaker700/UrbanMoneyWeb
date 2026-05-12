@@ -1,0 +1,85 @@
+jenkins:
+  systemMessage: "SquareYards Automation Jenkins — Powered by Claude AI"
+  numExecutors: 2
+
+  # ── Security & User Roles ──────────────────────────────────────────────────
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          name: "Admin"
+          password: "${JENKINS_ADMIN_PASSWORD}"
+
+        - id: "amit"
+          name: "Amit Agarwal"
+          password: "${JENKINS_AMIT_PASSWORD}"
+
+        # Add more team members below (copy this block)
+        # - id: "teamember1"
+        #   name: "Team Member Name"
+        #   password: "${JENKINS_TEAM1_PASSWORD}"
+
+  authorizationStrategy:
+    roleBased:
+      roles:
+        global:
+          - name: "admin"
+            description: "Full access"
+            permissions:
+              - "Overall/Administer"
+            assignments:
+              - "admin"
+
+          - name: "developer"
+            description: "Can view, build and read results"
+            permissions:
+              - "Overall/Read"
+              - "Job/Build"
+              - "Job/Read"
+              - "Job/Workspace"
+              - "View/Read"
+              - "Run/Replay"
+            assignments:
+              - "amit"
+              # Add team members here
+
+  # ── Global Credentials ─────────────────────────────────────────────────────
+  credentials:
+    system:
+      domainCredentials:
+        - credentials:
+            - string:
+                id: "CLAUDE_API_KEY"
+                description: "Anthropic Claude API Key"
+                secret: "${CLAUDE_API_KEY}"
+
+            - usernamePassword:
+                id: "gitlab-credentials"
+                description: "GitLab Access"
+                username: "${GITLAB_USERNAME}"
+                password: "${GITLAB_PASSWORD}"
+
+  # ── Pipeline Job ────────────────────────────────────────────────────────────
+jobs:
+  - script: >
+      pipelineJob('SquareYards-AI-Smoke') {
+        description('Daily smoke suite with Claude AI auto-analysis and fix')
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote {
+                  url('https://gitlab.com/amitagarwalsy-group/amitagarwalsy-project.git')
+                  credentials('gitlab-credentials')
+                }
+                branch('*/selenium-framework-clean')
+              }
+            }
+            scriptPath('Jenkinsfile')
+          }
+        }
+        triggers {
+          cron('0 11 * * *')
+        }
+      }

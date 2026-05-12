@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    SANITY SUITE — Quick Production Sanity Check
+    Purpose : Verify the 5 most critical user journeys are working on production
+    Run cmd : mvn test -DsuiteXml=sanity.xml -Dbrowser=chrome
+    Coverage: 5 tests across 5 key modules
+-->
+
+<suite name="SanitySuite" verbose="1" thread-count="1">
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+    </listeners>
+
+    <test name="Home Page - Buy Search">
+        <classes>
+            <class name="squareyards.HomePageTest">
+                <methods>
+                    <include name="validateTheHomeSearchOnBuyOptionCityLevel"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Buy Header - Navigation">
+        <classes>
+            <class name="squareyards.BuyOptionsHeaderTest">
+                <methods>
+                    <include name="validatePropertyForSaleOptionsInBuyGNB"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Lead Generation - Contact Agent">
+        <classes>
+            <class name="squareyards.LeadGenerationFormTest">
+                <methods>
+                    <include name="validateCompleteRegistrationFormFlowForContactAgent"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Property Page - Listing">
+        <classes>
+            <class name="squareyards.PropertyPageListingTest">
+                <methods>
+                    <include name="validateThePropertyForSaleOptionsCityLevel"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Post A Property">
+        <classes>
+            <class name="squareyards.PostAPropertyFormTest">
+                <methods>
+                    <include name="validatePostOrSellPropertyButtonOnHomepage"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>

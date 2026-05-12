@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<suite name="LeadForm-Failed-11" verbose="1" thread-count="1">
+    <listeners>
+        <listener class-name="utils.RetryListener"/>
+        <listener class-name="utils.RetryResultCleaner"/>
+    </listeners>
+    <test name="LeadGenerationForm Failed Tests">
+        <classes>
+            <class name="squareyards.LeadGenerationFormTest">
+                <methods>
+                    <!-- NoSuchElementException fix: goToBuyOptions XPath -->
+                    <include name="validateCompleteRegistrationFormFlowForContactAgent"/>
+                    <include name="validateAgentNameConsistencyAfterRegistration"/>
+                    <include name="validateCompleteRegistrationFormFlowForContactNowButtonInGallery"/>
+                    <include name="validateWrongOTPInForGetACallBackFormWhileRegistration"/>
+                    <include name="validateInvalidMobileNumberFieldInForGetACallBackWhileRegistration"/>
+                    <include name="validateOnceUserClickOnGetACallBackItShouldOpenRegistrationForm"/>
+                    <include name="validateCompleteRegistrationFormFlowForGetACallBack"/>
+
+                    <!-- ElementClickInterceptedException fix: contactOwnerButton JS click -->
+                    <include name="validateContactOwnerFromAfterLogin"/>
+                    <include name="validateCompleteRegistrationFormFlowForContactOwner"/>
+                    <include name="validateWrongOTPInForContactOwnerFormWhileRegistration"/>
+
+                    <!-- Gallery (was skipped due to prior failures) -->
+                    <include name="validateContactAgentFromAfterLoginFromGallery"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

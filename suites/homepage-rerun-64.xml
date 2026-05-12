@@ -1,0 +1,54 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    Rerun suite â€” 31 failed tests from SY-HomePage build #64
+-->
+
+<suite name="HomePage-Rerun-64" verbose="1" thread-count="1">
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+        <listener class-name="utils.RetryResultCleaner"/>
+    </listeners>
+    <test name="HomePage Failed Rerun Build 64">
+        <classes>
+            <class name="squareyards.HomePageTest">
+                <methods>
+                    <include name="validateHomePageDiscoverPropertiesOnBangaloreTab"/>
+                    <include name="validateHomePageDiscoverPropertiesOnDelhiTab"/>
+                    <include name="validateHomePageDiscoverPropertiesOnGurgaonTab"/>
+                    <include name="validateHomePageDiscoverPropertiesOnHyderabadTab"/>
+                    <include name="validateHomePageDiscoverPropertiesOnNoidaTab"/>
+                    <include name="validateHomePageDiscoverPropertiesOnPuneTab"/>
+                    <include name="validateHomePageDiscoverPropertiesOnThaneTab"/>
+                    <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickBangalore"/>
+                    <include name="validateHomeSearchOnBudgetNLocationNOwnerBasisOnPlotTab"/>
+                    <include name="validateHomeSearchOnBuilderNApartmentNBudgetBasisOnRentTabOnCityLevel"/>
+                    <include name="validateHomeSearchOnBuilderNApartmentNBudgetNFurnishedBasisOnRentTabOnCityLevel"/>
+                    <include name="validateHomeSearchOnFoodAvailableOnPGTab"/>
+                    <include name="validateHomeSearchOnLocalityBasisOnPGTab"/>
+                    <include name="validateHomeSearchOnLocalityNApartmentBasisOnProjectLevel"/>
+                    <include name="validateHomeSearchOnLocalityNApartmentNBudgetBasisOnProjectLevel"/>
+                    <include name="validateHomeSearchOnLocalityNFoodAvailableBasisOnPGTab"/>
+                    <include name="validateHomeSearchOnLocalityNFoodAvailableNBudgetBasisOnPGTab"/>
+                    <include name="validateHomeSearchOnLocalityNFoodAvailableNBudgetForBoysBasisOnPGTab"/>
+                    <include name="validateHomeSearchOnLocalityNShopBasisOnCommercialLevel"/>
+                    <include name="validateHomeSearchOnLocalityNShopNBudgetBasisOnCommercialLevel"/>
+                    <include name="validateHomeSearchOnLocalityNShopNBudgetNLeaseBasisOnCommercialLevel"/>
+                    <include name="validateHomeSearchOnLocationNOwnerBasisOnPlotTab"/>
+                    <include name="validateHomeSearchOnPostedByOwnerNProjectBasisOnPlotTab"/>
+                    <include name="validateHomeSearchOnPostedByOwnerNProjectNBudgetBasisOnPlotTab"/>
+                    <include name="validateHomeSearchOnProjectNApartmentNBudgetBasisOnCityLevel"/>
+                    <include name="validateHomeSearchOnProjectNApartmentNBudgetNFurnishedBasisOnRentTabOnCityLevel"/>
+                    <include name="validateHomeSearchOnProjectNApartmentNBudgetNPossessionBasisOnCityLevel"/>
+                    <include name="validateHomeSearchOnProjectNShopBasisOnCommercialLevel"/>
+                    <include name="validateHomeSearchOnProjectNShopNBudgetNBuyBasisOnCommercialLevel"/>
+                    <include name="validateTheHomeSearchOnRentTabApartmentBasisOnCityLevel"/>
+                    <include name="validateTheHomeSearchOnRentTabFurnishedNLocalityBasisOnCityLevel"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

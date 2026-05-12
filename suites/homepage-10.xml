@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    Targeted suite â€” 10 tests covering all 3 fixed failure categories:
+    1. StaleElementReferenceException  (clickWithFallback re-fetch)
+    2. TimeoutException                (propertyDropDown + waitForPageLoad)
+    3. AssertionError                  (Gurgaon/Gurugram URL & heading)
+-->
+
+<suite name="HomePage-10" verbose="1" thread-count="1">
+    <listeners>
+        <listener class-name="utils.RetryListener"/>
+        <listener class-name="utils.RetryResultCleaner"/>
+    </listeners>
+    <test name="HomePage Targeted 10">
+        <classes>
+            <class name="squareyards.HomePageTest">
+                <methods>
+                    <!-- AssertionError fix: URL/heading gurgaon vs gurugram -->
+                    <include name="validateHomeSearchOnLocalityBasisOnCityLevel"/>
+
+                    <!-- TimeoutException + AssertionError: propertyDropDown + URL assertion -->
+                    <include name="validateHomeSearchOnPropertyBasisApartmentOnCityLevel"/>
+
+                    <!-- TimeoutException: propertyDropDown on Buy tab -->
+                    <include name="validateHomeSearchOnLocalityNApartmentBasisOnCityLevel"/>
+                    <include name="validateHomeSearchOnProjectNApartmentBasisOnCityLevel"/>
+                    <include name="validateHomeSearchOnProjectNApartmentNBudgetNPossessionBasisOnCityLevel"/>
+
+                    <!-- TimeoutException: propertyDropDown on Commercial -->
+                    <include name="validateHomeSearchOnPropertyBasisCommercialOnCityLevel"/>
+
+                    <!-- TimeoutException: propertyDropDown on Rent tab -->
+                    <include name="validateTheHomeSearchOnRentTabApartmentBasisOnCityLevel"/>
+
+                    <!-- AssertionError fix: furnishing + locality heading -->
+                    <include name="validateTheHomeSearchOnRentTabFurnishedNLocalityBasisOnCityLevel"/>
+
+                    <!-- TimeoutException + locality autocomplete fix -->
+                    <include name="validateHomeSearchOnLocalityNApartmentNBudgetBasisOnRentTabOnCityLevel"/>
+
+                    <!-- StaleElement fix: builder + propertyDropDown -->
+                    <include name="validateHomeSearchOnBuilderNApartmentBasisOnCityLevel"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

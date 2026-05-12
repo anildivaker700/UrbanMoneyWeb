@@ -1,0 +1,88 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="HomePage-FailedRerun" parallel="none">
+<parameter name="browser" value="${browser}"/>
+
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+    </listeners>
+
+  <test name="HomePage-FailedTests">
+    <classes>
+      <class name="squareyards.HomePageTest">
+        <methods>
+          <include name="validateHomePageDiscoverPropertiesOnBangaloreTab"/>
+          <include name="validateHomePageDiscoverPropertiesOnDelhiTab"/>
+          <include name="validateHomePageDiscoverPropertiesOnGurgaonTab"/>
+          <include name="validateHomePageDiscoverPropertiesOnHyderabadTab"/>
+          <include name="validateHomePageDiscoverPropertiesOnNoidaTab"/>
+          <include name="validateHomePageDiscoverPropertiesOnPuneTab"/>
+          <include name="validateHomePageDiscoverPropertiesOnThaneTab"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickBangalore"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickChennai"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickDelhi"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickGurgaon"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickHyderabad"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickLucknow"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickMumbai"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickNaviMumbai"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickNoida"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickPune"/>
+          <include name="validateHomePageUserShouldBeAbleToExploreProjectsOnCityClickThane"/>
+          <include name="validateHomePageUserShouldBeAbleToseeHotSellingProjectsOnCityClickBangalore"/>
+          <include name="validateHomePageUserShouldBeAbleToseeHotSellingProjectsOnCityClickGurgaon"/>
+          <include name="validateHomePageUserShouldBeAbleToseeHotSellingProjectsOnCityClickHyderabad"/>
+          <include name="validateHomePageUserShouldBeAbleToseeHotSellingProjectsOnCityClickMumbai"/>
+          <include name="validateHomePageUserShouldBeAbleToseeHotSellingProjectsOnCityClickNaviMumbai"/>
+          <include name="validateHomePageUserShouldBeAbleToseeHotSellingProjectsOnCityClickNoida"/>
+          <include name="validateHomePageUserShouldBeAbleToseeHotSellingProjectsOnCityClickPune"/>
+          <include name="validateHomePageUserShouldBeAbleToseeHotSellingProjectsOnCityClickThane"/>
+          <include name="validateHomeSearchOnApartmentBasisOnProjectLevel"/>
+          <include name="validateHomeSearchOnAvailableForBoysOnPGTab"/>
+          <include name="validateHomeSearchOnBudgetBasisOnCommercialLevel"/>
+          <include name="validateHomeSearchOnBudgetBasisOnPGTab"/>
+          <include name="validateHomeSearchOnBudgetBasisOnPlotTab"/>
+          <include name="validateHomeSearchOnBudgetBasisOnProjectsTab"/>
+          <include name="validateHomeSearchOnBudgetBasisOnRentTab"/>
+          <include name="validateHomeSearchOnBudgetNLocationNOwnerBasisOnPlotTab"/>
+          <include name="validateHomeSearchOnBuilderNApartmentBasisAtProjectLevel"/>
+          <include name="validateHomeSearchOnBuilderNApartmentBasisOnRentTabOnCityLevel"/>
+          <include name="validateHomeSearchOnBuilderNApartmentNBudgetBasisLevel"/>
+          <include name="validateHomeSearchOnBuilderNApartmentNBudgetBasisOnRentTabOnCityLevel"/>
+          <include name="validateHomeSearchOnBuilderNApartmentNBudgetNFurnishedBasisOnRentTabOnCityLevel"/>
+          <include name="validateHomeSearchOnBuilderNApartmentNBudgetNReadytoMoveBasisLevel"/>
+          <include name="validateHomeSearchOnFoodAvailableOnPGTab"/>
+          <include name="validateHomeSearchOnLocalityBasisOnPGTab"/>
+          <include name="validateHomeSearchOnLocalityNApartmentBasisOnProjectLevel"/>
+          <include name="validateHomeSearchOnLocalityNApartmentNBudgetBasisOnProjectLevel"/>
+          <include name="validateHomeSearchOnLocalityNApartmentNBudgetBasisOnRentTabOnCityLevel"/>
+          <include name="validateHomeSearchOnLocalityNFoodAvailableBasisOnPGTab"/>
+          <include name="validateHomeSearchOnLocalityNFoodAvailableNBudgetBasisOnPGTab"/>
+          <include name="validateHomeSearchOnLocalityNFoodAvailableNBudgetForBoysBasisOnPGTab"/>
+          <include name="validateHomeSearchOnLocalityNShopBasisOnCommercialLevel"/>
+          <include name="validateHomeSearchOnLocalityNShopNBudgetBasisOnCommercialLevel"/>
+          <include name="validateHomeSearchOnLocalityNShopNBudgetNLeaseBasisOnCommercialLevel"/>
+          <include name="validateHomeSearchOnLocationNOwnerBasisOnPlotTab"/>
+          <include name="validateHomeSearchOnPostedByOwnerBasisOnPlotTab"/>
+          <include name="validateHomeSearchOnPostedByOwnerNProjectBasisOnPlotTab"/>
+          <include name="validateHomeSearchOnPostedByOwnerNProjectNBudgetBasisOnPlotTab"/>
+          <include name="validateHomeSearchOnProjectNApartmentBasisAtProjectLevel"/>
+          <include name="validateHomeSearchOnProjectNApartmentBasisOnRentTabOnCityLevel"/>
+          <include name="validateHomeSearchOnProjectNApartmentNBudgetBasisOnCityLevel"/>
+          <include name="validateHomeSearchOnProjectNApartmentNBudgetBasisOnRentTabOnCityLevel"/>
+          <include name="validateHomeSearchOnProjectNApartmentNBudgetNFurnishedBasisOnRentTabOnCityLevel"/>
+          <include name="validateHomeSearchOnProjectNApartmentNBudgetNPossessionBasisOnCityLevel"/>
+          <include name="validateHomeSearchOnProjectNShopBasisOnCommercialLevel"/>
+          <include name="validateHomeSearchOnProjectNShopNBudgetNBuyBasisOnCommercialLevel"/>
+          <include name="validateHomeSearchOnProjectStatusOnProjectLevel"/>
+          <include name="validateHomeSearchOnPropertytypeCommercialOnProjectLevel"/>
+          <include name="validateHomeSearchOnRentTabOnLocalityNApartmentBasisOnCityLevel"/>
+          <include name="validateTheHomeSearchOnRentTabApartmentBasisOnCityLevel"/>
+          <include name="validateTheHomeSearchOnRentTabFurnishedNLocalityBasisOnCityLevel"/>
+        </methods>
+      </class>
+    </classes>
+  </test>
+
+</suite>

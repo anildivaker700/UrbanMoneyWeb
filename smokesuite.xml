@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+
+<!--
+    SMOKE SUITE — Daily Production Health Check
+    Purpose : Validates all major user-facing functionality on production
+    Run cmd : mvn test -DsuiteXml=smokesuite.xml
+    Coverage: 3 critical tests per module = ~48 tests across 17 test classes
+-->
+
+<suite name="SmokeSuite" verbose="1" thread-count="1">
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+    </listeners>
+
+    <test name="HomePage - Core Search">
+        <classes>
+            <class name="squareyards.HomePageTest">
+                <methods>
+                    <include name="validateTheHomeSearchOnBuyOptionCityLevel"/>
+                    <include name="validateHomeSearchOnPropertyBasisApartmentOnCityLevel"/>
+                    <include name="validateTheHomeSearchOnRentOptionCityLevel"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Buy Header - Navigation">
+        <classes>
+            <class name="squareyards.BuyOptionsHeaderTest">
+                <methods>
+                    <include name="validatePropertyForSaleOptionsInBuyGNB"/>
+                    <include name="validateFlatsForSaleOptionsInBuyGNB"/>
+                    <include name="validateNewLaunchProjectsInBuyGNB"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Rent Header - Navigation">
+        <classes>
+            <class name="squareyards.RentOptionsHeaderTest">
+                <methods>
+                    <include name="validatePropertyForRentCityOptionsInRentInHeader"/>
+                    <include name="validateFlatsForRentCityOptionsInRentInHeader"/>
+                    <include name="validatePGForRentCityOptionsInRentInHeader"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Projects Header - Navigation">
+        <classes>
+            <class name="squareyards.ProjectsOptionsHeaderTest">
+                <methods>
+                    <include name="validateNewProjectsOptionsInProjectTabInHeader"/>
+                    <include name="validateReadyToMoveOptionsInProjectTabInHeader"/>
+                    <include name="validateUnderConstructionOptionsInProjectTabInHeader"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="City Options - Header">
+        <classes>
+            <class name="squareyards.CityOptionsHeaderTest">
+                <methods>
+                    <include name="validateCitySearchInputInHeaderDesktop"/>
+                    <include name="validateSelectCityOptionsInHeaderDesktop"/>
+                    <include name="validateOtherCitiesOptionsInHeaderDesktop"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Search Operations">
+        <classes>
+            <class name="squareyards.SearchOperationsTest">
+                <methods>
+                    <include name="performSearchForBuyProperty"/>
+                    <include name="performSearchForBuyPropertyFromExcelSheet"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Services Header">
+        <classes>
+            <class name="squareyards.ServicesOptionsHeaderTest">
+                <methods>
+                    <include name="validateHomeLoanOptionForBuyer"/>
+                    <include name="validateSellOrRentPropertyOptionForOwner"/>
+                    <include name="validateListPropertyWithUsForAgents"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Resources Header">
+        <classes>
+            <class name="squareyards.ResourcesOptionsHeaderTest">
+                <methods>
+                    <include name="validateHeatmapInResource"/>
+                    <include name="validateHomeLoansInResource"/>
+                    <include name="validateEscrowOptionInResource"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Real Estate Agents Header">
+        <classes>
+            <class name="squareyards.RealEstateAgentsOptionsHeaderTest">
+                <methods>
+                    <include name="validateRealEstateAgentsOptionsInAgentsGNB"/>
+                    <include name="validateRealEstateAgentsOptionsFromExcelInAgentsGNB"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Footer Links">
+        <classes>
+            <class name="squareyards.FooterTest">
+                <methods>
+                    <include name="validateToPrintFooterLinksHomePageAboutUs"/>
+                    <include name="validateToPrintFooterLinksHomePageContactUs"/>
+                    <include name="validateToPrintFooterLinksHomePageTerms"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Lead Generation Forms">
+        <classes>
+            <class name="squareyards.LeadGenerationFormTest">
+                <methods>
+                    <include name="validateTheVisiblityAndTextOfContactAgent"/>
+                    <include name="validateCompleteRegistrationFormFlowForContactAgent"/>
+                    <include name="validateCompleteRegistrationFormFlowForViewNumber"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Listing Detail Page">
+        <classes>
+            <class name="squareyards.PropertyDetailDesktopTest">
+                <methods>
+                    <include name="validatePropertyForCityOptions"/>
+                    <include name="validateTheVisiblityAndTextOfRequestForCallBack"/>
+                    <include name="validateCompleteRegistrationFormFlowForContactAgent"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Property Page Listing - Filters">
+        <classes>
+            <class name="squareyards.PropertyPageListingTest">
+                <methods>
+                    <include name="validateThePropertyForSaleOptionsCityLevel"/>
+                    <include name="validateThePropertyOnApartmentBasis"/>
+                    <include name="validateThePropertyOn2BHKFlatBasisAfterFilter"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Project Page Listing - Filters">
+        <classes>
+            <class name="squareyards.ProjectPageListingTest">
+                <methods>
+                    <include name="validateTheProjectForSaleOptionsCityLevel"/>
+                    <include name="validateTheProjectOnLocalityBasisInSearchBox"/>
+                    <include name="validateTheProjectOnApartmentBasis"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Property Page Footer">
+        <classes>
+            <class name="squareyards.PropertyPageFooterTest">
+                <methods>
+                    <include name="validateTheFooterLinksOnPropertyPageSectionOne"/>
+                    <include name="validateTheFooterLinksOnPropertyPageSectionTwo"/>
+                    <include name="validateTheFooterLinksOnPropertyPageSectionThree"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Project Page Footer">
+        <classes>
+            <class name="squareyards.ProjectPageFooterTest">
+                <methods>
+                    <include name="validateTheProjectForSaleOptionsCityLevel"/>
+                    <include name="validateTheFooterLinksOnNewProjectPageSectionOne"/>
+                    <include name="validateTheFooterLinksOnNewProjectPageSectionTwo"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+    <test name="Post A Property Form">
+        <classes>
+            <class name="squareyards.PostAPropertyFormTest">
+                <methods>
+                    <include name="validatePostOrSellPropertyButtonOnHomepage"/>
+                    <include name="validatePostPropertyFormHappyFlowBySelectingOwnerAndSaleTabAndApartmentUnderResidenialFornotLoginUser"/>
+                    <include name="validationPropertyTypeByKeepingItEmptyTest"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+
+</suite>

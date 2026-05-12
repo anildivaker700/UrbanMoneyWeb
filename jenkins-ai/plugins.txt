@@ -1,0 +1,16 @@
+git
+workflow-aggregator
+pipeline-stage-view
+credentials
+credentials-binding
+configuration-as-code
+matrix-auth
+role-strategy
+testng-plugin
+allure-jenkins-plugin
+email-ext
+slack
+gitlab-plugin
+build-timeout
+timestamper
+ws-cleanup

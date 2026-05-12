@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  jenkins-ai:
+    build: .
+    container_name: squareyards-jenkins-ai
+    restart: unless-stopped
+    ports:
+      - "8090:8080"       # Jenkins UI  → http://YOUR-IP:8090
+      - "50000:50000"     # Agent port
+    volumes:
+      - jenkins_home:/var/jenkins_home
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      # ── Passwords ────────────────────────────────────────────────────────────
+      - JENKINS_ADMIN_PASSWORD=${JENKINS_ADMIN_PASSWORD}
+      - JENKINS_AMIT_PASSWORD=${JENKINS_AMIT_PASSWORD}
+      # Add team member passwords here:
+      # - JENKINS_TEAM1_PASSWORD=${JENKINS_TEAM1_PASSWORD}
+
+      # ── API Keys & Credentials ────────────────────────────────────────────────
+      - CLAUDE_API_KEY=${CLAUDE_API_KEY}
+      - GITLAB_USERNAME=${GITLAB_USERNAME}
+      - GITLAB_PASSWORD=${GITLAB_PASSWORD}
+
+      # ── Java options ──────────────────────────────────────────────────────────
+      - JAVA_OPTS=-Djenkins.install.runSetupWizard=false
+
+volumes:
+  jenkins_home:
+    driver: local
