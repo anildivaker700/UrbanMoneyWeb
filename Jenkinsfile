@@ -102,19 +102,19 @@ pipeline {
         stage('Generate Allure Report') {
             steps {
                 script {
-                    // Verify results exist before generating report
-                    def resultCount = bat(
+                    // bat(returnStdout) includes the prompt line — grab only the last non-empty line
+                    def raw = bat(
                         returnStdout: true,
                         script: 'if exist target\\allure-results (dir /b target\\allure-results | find /c ".json") else (echo 0)'
-                    ).trim()
+                    )
+                    def resultCount = raw.trim().tokenize('\n').last().trim().toInteger()
                     echo "Allure result files found: ${resultCount}"
 
-                    if (resultCount.toInteger() > 0) {
+                    if (resultCount > 0) {
                         bat "\"C:\\Program Files\\apache-maven-3.9.12\\bin\\mvn\" allure:report -q"
                         echo "Allure HTML report generated at target/allure-report"
                     } else {
-                        echo "WARNING: No allure result files found — skipping report generation"
-                        echo "Check that allure-testng dependency is on the classpath and AspectJ weaving is working"
+                        echo "WARNING: No allure result files — skipping report generation"
                     }
                 }
             }
