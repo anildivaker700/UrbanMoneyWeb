@@ -138,25 +138,102 @@ pipeline {
                 results: [[path: 'allure-results']]
             ])
             // Send email with build result
-            emailext(
-                to: 'amit.agarwal2@squareyards.co.in',
-                subject: "${currentBuild.currentResult}: ${env.JOB_NAME} - Build #${env.BUILD_NUMBER}",
-                body: """
+            script {
+                def statusColor = currentBuild.currentResult == 'SUCCESS' ? '#28a745' : (currentBuild.currentResult == 'UNSTABLE' ? '#ffc107' : '#dc3545')
+                def statusIcon  = currentBuild.currentResult == 'SUCCESS' ? '✅' : (currentBuild.currentResult == 'UNSTABLE' ? '⚠️' : '❌')
+                emailext(
+                    from: 'Jenkins <mytest784@gmail.com>',
+                    to: 'amitagarwalsy@gmail.com',
+                    subject: "${statusIcon} ${currentBuild.currentResult}: ${env.JOB_NAME} — Build #${env.BUILD_NUMBER}",
+                    mimeType: 'text/html',
+                    attachLog: false,
+                    body: """<!DOCTYPE html>
 <html>
-<body>
-<p><b>Build Result:</b> ${currentBuild.currentResult}</p>
-<p><b>Job:</b> ${env.JOB_NAME}</p>
-<p><b>Build Number:</b> ${env.BUILD_NUMBER}</p>
-<p><b>Suite:</b> ${params.SUITE_XML}</p>
-<p><b>Environment:</b> ${params.ENV}</p>
-<p><b>Build URL:</b> <a href="${env.BUILD_URL}">${env.BUILD_URL}</a></p>
-<p><b>Allure Report:</b> <a href="${env.BUILD_URL}allure">${env.BUILD_URL}allure</a></p>
+<head><meta charset="UTF-8"></head>
+<body style="margin:0;padding:0;background:#f4f6f9;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#f4f6f9;padding:30px 0;">
+    <tr><td align="center">
+      <table width="620" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+
+        <!-- Header -->
+        <tr>
+          <td style="background:${statusColor};padding:24px 32px;text-align:center;">
+            <h1 style="margin:0;color:#fff;font-size:22px;letter-spacing:0.5px;">
+              ${statusIcon} Build ${currentBuild.currentResult}
+            </h1>
+            <p style="margin:6px 0 0;color:rgba(255,255,255,0.85);font-size:14px;">
+              ${env.JOB_NAME} &nbsp;·&nbsp; Build #${env.BUILD_NUMBER}
+            </p>
+          </td>
+        </tr>
+
+        <!-- Details table -->
+        <tr>
+          <td style="padding:28px 32px 8px;">
+            <table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
+              <tr style="background:#f8f9fa;">
+                <td style="width:38%;color:#6c757d;font-weight:600;border-radius:4px 0 0 4px;">Job Name</td>
+                <td style="color:#212529;">${env.JOB_NAME}</td>
+              </tr>
+              <tr>
+                <td style="color:#6c757d;font-weight:600;">Build Number</td>
+                <td style="color:#212529;">#${env.BUILD_NUMBER}</td>
+              </tr>
+              <tr style="background:#f8f9fa;">
+                <td style="color:#6c757d;font-weight:600;">Suite</td>
+                <td style="color:#212529;">${params.SUITE_XML}</td>
+              </tr>
+              <tr>
+                <td style="color:#6c757d;font-weight:600;">Browser</td>
+                <td style="color:#212529;">${params.BROWSER} (headless: ${params.HEADLESS})</td>
+              </tr>
+              <tr style="background:#f8f9fa;">
+                <td style="color:#6c757d;font-weight:600;">Environment</td>
+                <td style="color:#212529;">${params.ENV}</td>
+              </tr>
+              <tr>
+                <td style="color:#6c757d;font-weight:600;">Run Mode</td>
+                <td style="color:#212529;">${params.RUN_MODE}</td>
+              </tr>
+              <tr style="background:#f8f9fa;">
+                <td style="color:#6c757d;font-weight:600;">Duration</td>
+                <td style="color:#212529;">${currentBuild.durationString}</td>
+              </tr>
+            </table>
+          </td>
+        </tr>
+
+        <!-- Buttons -->
+        <tr>
+          <td style="padding:20px 32px 28px;text-align:center;">
+            <a href="${env.BUILD_URL}" style="display:inline-block;background:#0066cc;color:#fff;padding:10px 24px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600;margin:4px;">
+              View Build
+            </a>
+            <a href="${env.BUILD_URL}allure" style="display:inline-block;background:${statusColor};color:#fff;padding:10px 24px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600;margin:4px;">
+              Allure Report
+            </a>
+            <a href="${env.BUILD_URL}testReport" style="display:inline-block;background:#6c757d;color:#fff;padding:10px 24px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600;margin:4px;">
+              TestNG Results
+            </a>
+          </td>
+        </tr>
+
+        <!-- Footer -->
+        <tr>
+          <td style="background:#f8f9fa;padding:14px 32px;text-align:center;border-top:1px solid #dee2e6;">
+            <p style="margin:0;color:#adb5bd;font-size:12px;">
+              UrbanMoney Automation · Powered by Jenkins &amp; Selenium
+            </p>
+          </td>
+        </tr>
+
+      </table>
+    </td></tr>
+  </table>
 </body>
-</html>
-""",
-                mimeType: 'text/html',
-                attachLog: false
-            )
+</html>"""
+                )
+            }
         }
 
         success {
