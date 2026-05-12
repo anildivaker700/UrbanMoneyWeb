@@ -24,17 +24,20 @@ public class BaseTest {
     @BeforeMethod
     @Parameters("browser")
     public void setup(@Optional("chrome") String browser) {
+        boolean headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
 
         if (browser.equalsIgnoreCase("chrome")) {
-
             ChromeOptions options = new ChromeOptions();
-            // options.addArguments("--headless"); // optional
+            if (headless) {
+                options.addArguments("--headless=new", "--no-sandbox", "--disable-dev-shm-usage");
+            }
             driver = new ChromeDriver(options);
 
         } else if (browser.equalsIgnoreCase("firefox")) {
-
             FirefoxOptions options = new FirefoxOptions();
-            // options.addArguments("--headless"); // optional
+            if (headless) {
+                options.addArguments("--headless");
+            }
             driver = new FirefoxDriver(options);
 
         } else {

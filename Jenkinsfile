@@ -3,11 +3,21 @@ pipeline {
 
     parameters {
         choice(
+            name: 'BROWSER',
+            choices: ['chrome', 'firefox', 'edge'],
+            description: 'Browser to run tests on'
+        )
+        booleanParam(
+            name: 'HEADLESS',
+            defaultValue: false,
+            description: 'Run browser in headless mode (no visible window). Recommended for CI servers.'
+        )
+        choice(
             name: 'SUITE_XML',
             choices: [
+                'homepage.xml',
                 'smokesuite.xml',
                 'sanity.xml',
-                'homepage.xml',
                 'homepage-rerun.xml',
                 'leadgenerationform.xml',
                 'postproperty.xml',
@@ -33,27 +43,18 @@ pipeline {
                 'suites/resourcesheader.xml',
                 'suites/servicesheader.xml'
             ],
-            description: 'TestNG suite to run (ignored when RUN_MODE is Rerun Last Failed)'
+            description: 'TestNG suite XML to run (ignored when RUN_MODE is Rerun Last Failed)'
         )
         choice(
             name: 'RUN_MODE',
             choices: ['Full Suite', 'Rerun Last Failed'],
-            description: 'Full Suite: run the selected SUITE_XML | Rerun Last Failed: run only the tests that failed in the previous build'
-        )
-        booleanParam(
-            name: 'HEADLESS',
-            defaultValue: false,
-            description: 'Run Chrome in headless mode (false = visible browser window — requires Jenkins to run as an interactive user, not a Windows Service)'
+            description: 'Full Suite: run the selected SUITE_XML | Rerun Last Failed: re-run only tests that failed in the previous build'
         )
         choice(
             name: 'ENV',
             choices: ['prod', 'stage'],
             description: 'Target environment'
         )
-    }
-
-    environment {
-        CLAUDE_API_KEY = credentials('CLAUDE_API_KEY')
     }
 
     triggers {
@@ -82,7 +83,7 @@ pipeline {
                     } else {
                         suiteFile = params.SUITE_XML
                     }
-                    bat "mvn test -DsuiteXml=${suiteFile} -Dheadless=${params.HEADLESS} -Denv=${params.ENV}"
+                    bat "mvn test -DsuiteXml=${suiteFile} -Dbrowser=${params.BROWSER} -Dheadless=${params.HEADLESS} -Denv=${params.ENV}"
                 }
             }
         }
@@ -93,22 +94,20 @@ pipeline {
         failure {
             script {
                 echo "============================================"
-                echo "     TESTS FAILED - CLAUDE AI AUTO FIX     "
+                echo "         TESTS FAILED - CHECK LOGS         "
                 echo "============================================"
-
-                // Let Claude Code analyze AND fix the failures automatically
-                bat """
-                    claude --print "Tests have failed in the SquareYards Selenium framework. Please: 1) Read the surefire failure reports in target/surefire-reports/ 2) Identify the root cause of each failure 3) Fix the broken code in src/main/java or src/test/java 4) Commit the fixes to git with message 'Auto-fix: Claude AI fixed failing tests in build #${env.BUILD_NUMBER}' 5) Push to branch selenium-framework-clean" --allowedTools "Read,Edit,Write,Bash,Glob,Grep" > ai-analysis.txt 2>&1
-                """
-
-                def aiText = readFile('ai-analysis.txt')
-                echo "============================================"
-                echo "          CLAUDE AI FIX REPORT              "
-                echo "============================================"
-                echo "${aiText}"
-                echo "============================================"
-
-                archiveArtifacts artifacts: 'ai-analysis.txt', fingerprint: false
+                try {
+                    withCredentials([string(credentialsId: 'CLAUDE_API_KEY', variable: 'CLAUDE_API_KEY')]) {
+                        bat """
+                            claude --print "Tests have failed in the SquareYards Selenium framework. Please: 1) Read the surefire failure reports in target/surefire-reports/ 2) Identify the root cause of each failure 3) Fix the broken code in src/main/java or src/test/java 4) Commit the fixes to git with message 'Auto-fix: Claude AI fixed failing tests in build #${env.BUILD_NUMBER}' 5) Push to branch selenium-framework-clean" --allowedTools "Read,Edit,Write,Bash,Glob,Grep" > ai-analysis.txt 2>&1
+                        """
+                        def aiText = readFile('ai-analysis.txt')
+                        echo "${aiText}"
+                        archiveArtifacts artifacts: 'ai-analysis.txt', fingerprint: false
+                    }
+                } catch (Exception e) {
+                    echo "Claude AI auto-fix skipped: ${e.message}"
+                }
             }
         }
 
