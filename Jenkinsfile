@@ -58,14 +58,32 @@ pipeline {
     }
 
     triggers {
-        cron('0 11 * * *')  // Runs daily at 11:00 AM
+        cron('0 11 * * *')
     }
 
     stages {
 
         stage('Checkout') {
             steps {
-                echo "Code already checked out by Jenkins Git integration"
+                checkout([
+                    $class: 'GitSCM',
+                    branches: [[name: '*/main']],
+                    userRemoteConfigs: [[
+                        url: 'https://gitlab.com/urbanmoney-group/UrbanMoney-project.git',
+                        credentialsId: 'gitlab-credentials'
+                    ]]
+                ])
+            }
+        }
+
+        stage('Clean Previous Results') {
+            steps {
+                bat '''
+                    if exist target\\allure-results rmdir /s /q target\\allure-results
+                    if exist target\\allure-report  rmdir /s /q target\\allure-report
+                    if exist allure-results          rmdir /s /q allure-results
+                    echo Cleaned previous allure artifacts
+                '''
             }
         }
 
@@ -83,7 +101,34 @@ pipeline {
                     } else {
                         suiteFile = params.SUITE_XML
                     }
-                    bat "\"C:\\Program Files\\apache-maven-3.9.12\\bin\\mvn\" test -DsuiteXml=${suiteFile} -Dbrowser=${params.BROWSER} -Dheadless=${params.HEADLESS} -Denv=${params.ENV}"
+                    // Write allure results to target/allure-results — matches pom.xml allure-maven plugin config
+                    bat "\"C:\\Program Files\\apache-maven-3.9.12\\bin\\mvn\" test " +
+                        "-DsuiteXml=${suiteFile} " +
+                        "-Dbrowser=${params.BROWSER} " +
+                        "-Dheadless=${params.HEADLESS} " +
+                        "-Denv=${params.ENV} " +
+                        "-Dallure.results.directory=target/allure-results"
+                }
+            }
+        }
+
+        stage('Generate Allure Report') {
+            steps {
+                script {
+                    // Verify results exist before generating report
+                    def resultCount = bat(
+                        returnStdout: true,
+                        script: 'if exist target\\allure-results (dir /b target\\allure-results | find /c ".json") else (echo 0)'
+                    ).trim()
+                    echo "Allure result files found: ${resultCount}"
+
+                    if (resultCount.toInteger() > 0) {
+                        bat "\"C:\\Program Files\\apache-maven-3.9.12\\bin\\mvn\" allure:report -q"
+                        echo "Allure HTML report generated at target/allure-report"
+                    } else {
+                        echo "WARNING: No allure result files found — skipping report generation"
+                        echo "Check that allure-testng dependency is on the classpath and AspectJ weaving is working"
+                    }
                 }
             }
         }
@@ -114,26 +159,44 @@ pipeline {
         always {
             echo "Build completed: ${currentBuild.currentResult}"
 
-            // Generate rerun.xml from this build's failed tests so next run can use Rerun Last Failed
+            // Generate rerun.xml for failed test re-runs
             script {
                 generateRerunXml()
             }
 
-            // Archive rerun.xml so it can be inspected from the Jenkins build page
             archiveArtifacts artifacts: 'rerun.xml', allowEmptyArchive: true
 
+            // Archive the full Allure HTML report so it is always downloadable
+            archiveArtifacts artifacts: 'target/allure-report/**', allowEmptyArchive: true
+
+            // Allure Jenkins Plugin — works when Allure Commandline is configured in Manage Jenkins > Tools
+            script {
+                try {
+                    allure([
+                        commandline: 'allure',
+                        includeProperties: false,
+                        jdk: '',
+                        reportBuildPolicy: 'ALWAYS',
+                        results: [[path: 'target/allure-results']]
+                    ])
+                } catch (Exception e) {
+                    echo "Allure Jenkins Plugin step skipped (tool not configured): ${e.message}"
+                    echo "Report is still available via: Build > Artifacts > target/allure-report/index.html"
+                }
+            }
+
             // Publish TestNG results
-            testNG reportFilenamePattern: 'target/surefire-reports/testng-results.xml',
-                   failureOnFailedTestConfig: false,
-                   showFailedBuilds: true
-            // Publish Allure report
-            allure([
-                includeProperties: false,
-                jdk: '',
-                reportBuildPolicy: 'ALWAYS',
-                results: [[path: 'allure-results']]
-            ])
-            // Send email with build result
+            script {
+                try {
+                    testNG reportFilenamePattern: 'target/surefire-reports/testng-results.xml',
+                           failureOnFailedTestConfig: false,
+                           showFailedBuilds: true
+                } catch (Exception e) {
+                    echo "TestNG publisher skipped: ${e.message}"
+                }
+            }
+
+            // Send email
             script {
                 def statusColor = currentBuild.currentResult == 'SUCCESS' ? '#28a745' : (currentBuild.currentResult == 'UNSTABLE' ? '#ffc107' : '#dc3545')
                 def statusIcon  = currentBuild.currentResult == 'SUCCESS' ? '✅' : (currentBuild.currentResult == 'UNSTABLE' ? '⚠️' : '❌')
@@ -151,7 +214,6 @@ pipeline {
     <tr><td align="center">
       <table width="620" cellpadding="0" cellspacing="0" style="background:#ffffff;border-radius:8px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.08);">
 
-        <!-- Header -->
         <tr>
           <td style="background:${statusColor};padding:24px 32px;text-align:center;">
             <h1 style="margin:0;color:#fff;font-size:22px;letter-spacing:0.5px;">
@@ -163,12 +225,11 @@ pipeline {
           </td>
         </tr>
 
-        <!-- Details table -->
         <tr>
           <td style="padding:28px 32px 8px;">
             <table width="100%" cellpadding="8" cellspacing="0" style="border-collapse:collapse;font-size:14px;">
               <tr style="background:#f8f9fa;">
-                <td style="width:38%;color:#6c757d;font-weight:600;border-radius:4px 0 0 4px;">Job Name</td>
+                <td style="width:38%;color:#6c757d;font-weight:600;">Job Name</td>
                 <td style="color:#212529;">${env.JOB_NAME}</td>
               </tr>
               <tr>
@@ -199,7 +260,6 @@ pipeline {
           </td>
         </tr>
 
-        <!-- Buttons -->
         <tr>
           <td style="padding:20px 32px 28px;text-align:center;">
             <a href="${env.BUILD_URL}" style="display:inline-block;background:#0066cc;color:#fff;padding:10px 24px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600;margin:4px;">
@@ -208,13 +268,12 @@ pipeline {
             <a href="${env.BUILD_URL}allure" style="display:inline-block;background:${statusColor};color:#fff;padding:10px 24px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600;margin:4px;">
               Allure Report
             </a>
-            <a href="${env.BUILD_URL}testReport" style="display:inline-block;background:#6c757d;color:#fff;padding:10px 24px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600;margin:4px;">
-              TestNG Results
+            <a href="${env.BUILD_URL}artifact/target/allure-report/index.html" style="display:inline-block;background:#6c757d;color:#fff;padding:10px 24px;border-radius:5px;text-decoration:none;font-size:14px;font-weight:600;margin:4px;">
+              Download Report
             </a>
           </td>
         </tr>
 
-        <!-- Footer -->
         <tr>
           <td style="background:#f8f9fa;padding:14px 32px;text-align:center;border-top:1px solid #dee2e6;">
             <p style="margin:0;color:#adb5bd;font-size:12px;">
@@ -233,7 +292,7 @@ pipeline {
         }
 
         success {
-            echo "All smoke tests PASSED - Production is healthy!"
+            echo "All tests PASSED!"
         }
     }
 }
@@ -251,7 +310,6 @@ def generateRerunXml() {
         $src = "target/surefire-reports/testng-results.xml"
         $dst = "rerun.xml"
 
-        # Load XML — ignore the DOCTYPE declaration so the parser does not try to fetch the DTD
         $settings = New-Object System.Xml.XmlReaderSettings
         $settings.DtdProcessing = [System.Xml.DtdProcessing]::Ignore
         $reader = [System.Xml.XmlReader]::Create($src, $settings)
@@ -259,7 +317,6 @@ def generateRerunXml() {
         $xmlDoc.Load($reader)
         $reader.Close()
 
-        # Collect failed test methods grouped by class
         $failedMethods = @{}
         foreach ($class in $xmlDoc.GetElementsByTagName("class")) {
             $className = $class.GetAttribute("name")
