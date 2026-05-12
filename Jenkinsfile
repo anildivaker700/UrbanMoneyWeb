@@ -55,6 +55,11 @@ pipeline {
             choices: ['prod', 'stage'],
             description: 'Target environment'
         )
+        booleanParam(
+            name: 'SEND_EMAIL',
+            defaultValue: true,
+            description: 'Send test result email after build completes'
+        )
     }
 
     triggers {
@@ -199,6 +204,11 @@ pipeline {
                     if (passedMatch)  passed  = passedMatch[0][1].toInteger()
                     if (failedMatch)  failed  = failedMatch[0][1].toInteger()
                     if (skippedMatch) skipped = skippedMatch[0][1].toInteger()
+                }
+
+                if (!params.SEND_EMAIL) {
+                    echo "SEND_EMAIL=false — skipping email notification."
+                    return
                 }
 
                 def buildUrl    = "http://10.0.3.33:8080/job/${env.JOB_NAME}/${env.BUILD_NUMBER}/"
