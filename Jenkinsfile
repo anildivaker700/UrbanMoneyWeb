@@ -1,10 +1,6 @@
 pipeline {
     agent any
 
-    tools {
-        maven 'Maven-3.9.9'
-    }
-
     parameters {
         choice(
             name: 'BROWSER',
@@ -87,7 +83,7 @@ pipeline {
                     } else {
                         suiteFile = params.SUITE_XML
                     }
-                    bat "mvn test -DsuiteXml=${suiteFile} -Dbrowser=${params.BROWSER} -Dheadless=${params.HEADLESS} -Denv=${params.ENV}"
+                    bat "\"C:\\Program Files\\apache-maven-3.9.12\\bin\\mvn\" test -DsuiteXml=${suiteFile} -Dbrowser=${params.BROWSER} -Dheadless=${params.HEADLESS} -Denv=${params.ENV}"
                 }
             }
         }
