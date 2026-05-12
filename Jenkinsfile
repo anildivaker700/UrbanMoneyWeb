@@ -63,19 +63,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout') {
-            steps {
-                checkout([
-                    $class: 'GitSCM',
-                    branches: [[name: '*/master']],
-                    userRemoteConfigs: [[
-                        url: 'https://gitlab.com/urbanmoney-group/UrbanMoney-project.git',
-                        credentialsId: 'gitlab-credentials'
-                    ]]
-                ])
-            }
-        }
-
         stage('Clean Previous Results') {
             steps {
                 bat '''
