@@ -156,19 +156,20 @@ pipeline {
             // Archive the full Allure HTML report so it is always downloadable
             archiveArtifacts artifacts: 'target/allure-report/**', allowEmptyArchive: true
 
-            // Allure Jenkins Plugin — works when Allure Commandline is configured in Manage Jenkins > Tools
+            // Publish Allure HTML report as a Jenkins sidebar link
             script {
-                try {
-                    allure([
-                        commandline: 'allure',
-                        includeProperties: false,
-                        jdk: '',
-                        reportBuildPolicy: 'ALWAYS',
-                        results: [[path: 'target/allure-results']]
+                if (fileExists('target/allure-report/index.html')) {
+                    publishHTML(target: [
+                        allowMissing         : false,
+                        alwaysLinkToLastBuild: true,
+                        keepAll              : true,
+                        reportDir            : 'target/allure-report',
+                        reportFiles          : 'index.html',
+                        reportName           : 'Allure Report',
+                        reportTitles         : 'Allure Report'
                     ])
-                } catch (Exception e) {
-                    echo "Allure Jenkins Plugin step skipped (tool not configured): ${e.message}"
-                    echo "Report is still available via: Build > Artifacts > target/allure-report/index.html"
+                } else {
+                    echo "Allure report not found — skipping publishHTML"
                 }
             }
 
