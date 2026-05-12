@@ -189,8 +189,8 @@ pipeline {
                 def statusColor = currentBuild.currentResult == 'SUCCESS' ? '#28a745' : (currentBuild.currentResult == 'UNSTABLE' ? '#ffc107' : '#dc3545')
                 def statusIcon  = currentBuild.currentResult == 'SUCCESS' ? '✅' : (currentBuild.currentResult == 'UNSTABLE' ? '⚠️' : '❌')
                 emailext(
-                    from: 'Jenkins <mytest784@gmail.com>',
-                    to: 'amitagarwalsy@gmail.com',
+                    from: 'Jenkins <mytested784@gmail.com>',
+                    to: 'testq3222@gmail.com',
                     subject: "${statusIcon} ${currentBuild.currentResult}: ${env.JOB_NAME} — Build #${env.BUILD_NUMBER}",
                     mimeType: 'text/html',
                     attachLog: false,
