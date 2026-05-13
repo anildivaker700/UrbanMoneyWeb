@@ -313,7 +313,7 @@ pipeline {
           <table cellpadding="0" cellspacing="0" width="100%">
             <tr>
               <td style="padding-right:8px;" width="50%">
-                <a href="${buildUrl}Allure_Report/" style="display:block;text-align:center;background:linear-gradient(135deg,#6B2FBA,#9333ea);color:#fff;padding:13px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;">📊 View Allure Report</a>
+                <a href="${buildUrl}Allure_20Report/" style="display:block;text-align:center;background:linear-gradient(135deg,#6B2FBA,#9333ea);color:#fff;padding:13px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;">📊 View Allure Report</a>
               </td>
               <td width="50%">
                 <a href="${buildUrl}" style="display:block;text-align:center;background:#ffffff;color:#6B2FBA;padding:12px 20px;border-radius:8px;text-decoration:none;font-size:14px;font-weight:700;border:2px solid #6B2FBA;">🔗 View Jenkins Build</a>
