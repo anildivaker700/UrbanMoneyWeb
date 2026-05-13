@@ -62,7 +62,7 @@ pipeline {
         )
         string(
             name: 'EMAIL_RECIPIENTS',
-            defaultValue: 'amitagarwalsy@gmail.com, soni.mangla@squareyards.in',
+            defaultValue: 'amitagarwalsy@gmail.com',
             description: 'Comma-separated list of email recipients for test reports. Add or remove addresses here.'
         )
     }
