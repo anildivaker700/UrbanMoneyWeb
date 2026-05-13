@@ -9,7 +9,7 @@
         </listeners>
   <test name="HomePage">
     <classes>
-    <class name="squareyards.HomePageTest"/>
+    <class name="urbanMoney.HomePageTest"/>
 </classes>
   </test>
   

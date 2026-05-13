@@ -1,4 +1,4 @@
-package squareyards;
+package urbanMoney;
 
 import java.io.FileInputStream;
 import java.io.IOException;

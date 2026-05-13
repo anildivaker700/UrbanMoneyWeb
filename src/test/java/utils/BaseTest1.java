@@ -1,6 +1,8 @@
 package utils;
 
 import io.github.bonigarcia.wdm.WebDriverManager;
+import urbanMoney.*;
+
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
@@ -11,7 +13,6 @@ import org.slf4j.LoggerFactory;
 import org.testng.ITestResult;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
-import squareyards.*;
 
 import java.io.FileReader;
 import java.io.IOException;
