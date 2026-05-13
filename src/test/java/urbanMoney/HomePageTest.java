@@ -9,11 +9,11 @@ public void validateBusinessLoan() throws InterruptedException {
 home.validateBusinessLoanButton();
 }
 
-/*
 @Test(groups = {"smoke"})
 public void validateEducationLoan() throws InterruptedException {
 home.validateEducationLoanButton();
 }
+
 
 @Test(groups = {"smoke"})
 public void validateLoanAgainstProperty() throws InterruptedException {
@@ -24,5 +24,5 @@ home.validateLoanAgainstPropertyButton();
 public void validateEmiCalculator() throws InterruptedException {
 home.validateEmiCalculator();
 }
-*/
+
 }
