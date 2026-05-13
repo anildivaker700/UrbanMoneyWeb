@@ -216,7 +216,7 @@ pipeline {
                     return
                 }
 
-                def buildUrl    = "http://10.0.3.33:8080/job/${env.JOB_NAME}/${env.BUILD_NUMBER}/"
+                def buildUrl    = "http://10.0.4.66:8080/job/${env.JOB_NAME}/${env.BUILD_NUMBER}/"
                 def statusBadge = currentBuild.currentResult == 'SUCCESS'  ? '#dcfce7' : (currentBuild.currentResult == 'UNSTABLE' ? '#fef9c3' : '#fee2e2')
                 def statusText  = currentBuild.currentResult == 'SUCCESS'  ? '#15803d' : (currentBuild.currentResult == 'UNSTABLE' ? '#92400e' : '#991b1b')
                 def statusIcon  = currentBuild.currentResult == 'SUCCESS'  ? '✓ Passed' : (currentBuild.currentResult == 'UNSTABLE' ? 'Still Unstable' : '✗ Failed')
