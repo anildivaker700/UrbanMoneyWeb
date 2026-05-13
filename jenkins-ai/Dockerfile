@@ -40,4 +40,7 @@ RUN jenkins-plugin-cli --plugin-file /usr/share/jenkins/ref/plugins.txt
 COPY jenkins.yaml /var/jenkins_home/casc_configs/jenkins.yaml
 ENV CASC_JENKINS_CONFIG=/var/jenkins_home/casc_configs/jenkins.yaml
 
+# ── Disable CSP so Allure/HTML reports render correctly ───────────────────────
+ENV JAVA_OPTS="-Dhudson.model.DirectoryBrowserSupport.CSP="
+
 USER jenkins
