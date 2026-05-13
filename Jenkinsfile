@@ -60,6 +60,11 @@ pipeline {
             defaultValue: true,
             description: 'Send test result email after build completes'
         )
+        string(
+            name: 'EMAIL_RECIPIENTS',
+            defaultValue: 'testq3222@gmail.com, soni.mangla@squareyards.in',
+            description: 'Comma-separated list of email recipients for test reports. Add or remove addresses here.'
+        )
     }
 
     triggers {
@@ -218,7 +223,7 @@ pipeline {
 
                 emailext(
                     from: 'UrbanMoney QA <mytested784@gmail.com>',
-                    to: 'testq3222@gmail.com',
+                    to: params.EMAIL_RECIPIENTS,
                     subject: "[${currentBuild.currentResult}] ${env.JOB_NAME} — Build #${env.BUILD_NUMBER} | ${params.SUITE_XML}",
                     mimeType: 'text/html',
                     attachLog: false,
