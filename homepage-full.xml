@@ -1,0 +1,67 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="HomepageLinkCoverageFullSuite">
+    <parameter name="browser" value="${browser}"/>
+
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+    </listeners>
+
+    <!-- Core product pages and header navigation -->
+    <test name="HomePageLinks">
+        <classes>
+            <class name="urbanMoney.HomePageTest"/>
+        </classes>
+    </test>
+
+    <!-- All calculator pages linked from homepage -->
+    <test name="CalculatorPages">
+        <classes>
+            <class name="urbanMoney.CalculatorPageTest"/>
+        </classes>
+    </test>
+
+    <!-- Vehicle loan type pages (Used Car, Super Bike, Commercial, etc.) -->
+    <test name="VehicleLoanPages">
+        <classes>
+            <class name="urbanMoney.VehicleLoanPageTest"/>
+        </classes>
+    </test>
+
+    <!-- Most Searched: bank-specific loan pages and interest rate pages -->
+    <test name="BankLoanPages">
+        <classes>
+            <class name="urbanMoney.BankLoanPageTest"/>
+        </classes>
+    </test>
+
+    <!-- Credit card pages by bank -->
+    <test name="CreditCardPages">
+        <classes>
+            <class name="urbanMoney.CreditCardPageTest"/>
+        </classes>
+    </test>
+
+    <!-- CIBIL / credit score pages -->
+    <test name="CibilPages">
+        <classes>
+            <class name="urbanMoney.CibilPageTest"/>
+        </classes>
+    </test>
+
+    <!-- Knowledge hub, blog, tools (IFSC, gold rate, etc.) -->
+    <test name="KnowledgeHubPages">
+        <classes>
+            <class name="urbanMoney.KnowledgeHubPageTest"/>
+        </classes>
+    </test>
+
+    <!-- Footer navigation: company info and legal pages -->
+    <test name="FooterNavigationPages">
+        <classes>
+            <class name="urbanMoney.FooterNavigationTest"/>
+        </classes>
+    </test>
+
+</suite>

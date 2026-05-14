@@ -16,6 +16,14 @@ pipeline {
             name: 'SUITE_XML',
             choices: [
                 'homepage.xml',
+                'calculator.xml',
+                'vehicle-loan.xml',
+                'bank-loan.xml',
+                'credit-card.xml',
+                'cibil.xml',
+                'knowledge-hub.xml',
+                'footer-navigation.xml',
+                'homepage-full.xml',
                 'smokesuite.xml',
                 'sanity.xml',
                 'homepage-rerun.xml',
@@ -62,7 +70,7 @@ pipeline {
         )
         string(
             name: 'EMAIL_RECIPIENTS',
-            defaultValue: 'amitagarwalsy@gmail.com, soni.mangla@squareyards.in',
+            defaultValue: 'amitagarwalsy@gmail.com',
             description: 'Comma-separated list of email recipients for test reports. Add or remove addresses here.'
         )
     }
