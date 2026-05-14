@@ -15,6 +15,7 @@ home.validateEducationLoanButton();
 }
 
 
+
 @Test(groups = {"smoke"})
 public void validateLoanAgainstProperty() throws InterruptedException {
 home.validateLoanAgainstPropertyButton();
