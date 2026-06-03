@@ -1,245 +1,258 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
-         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0
-                             http://maven.apache.org/xsd/maven-4.0.0.xsd">
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 
-    <modelVersion>4.0.0</modelVersion>
+	<modelVersion>4.0.0</modelVersion>
 
-    <groupId>squareyards</groupId>
-    <artifactId>seleniumSyFramework</artifactId>
-    <version>0.0.1-SNAPSHOT</version>
-    <name>seleniumSyFramework</name>
-    <url>http://www.example.com</url>
+	<groupId>squareyards</groupId>
+	<artifactId>seleniumSyFramework</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>seleniumSyFramework</name>
+	<url>http://www.example.com</url>
 
-    <!-- ================== Properties ================== -->
-    <properties>
-        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-        <maven.compiler.source>11</maven.compiler.source>
-        <maven.compiler.target>11</maven.compiler.target>
+	<!-- ================== Properties ================== -->
+	<properties>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<maven.compiler.source>11</maven.compiler.source>
+		<maven.compiler.target>11</maven.compiler.target>
 
-        <aspectj.version>1.9.20.1</aspectj.version>
+		<aspectj.version>1.9.20.1</aspectj.version>
 
-        <allure.maven.plugin.version>2.11.2</allure.maven.plugin.version>
-        <allure.report.version>2.34.1</allure.report.version>
-    </properties>
+		<allure.maven.plugin.version>2.11.2</allure.maven.plugin.version>
+		<allure.report.version>2.34.1</allure.report.version>
+	</properties>
 
-    <!-- ================== Repositories ================== -->
-    <repositories>
-        <repository>
-            <id>qameta-releases</id>
-            <url>https://repo.qameta.io/releases</url>
-        </repository>
-    </repositories>
+	<!-- ================== Repositories ================== -->
+	<repositories>
+		<repository>
+			<id>qameta-releases</id>
+			<url>https://repo.qameta.io/releases</url>
+		</repository>
+	</repositories>
 
-    <pluginRepositories>
-        <pluginRepository>
-            <id>qameta-releases</id>
-            <url>https://repo.qameta.io/releases</url>
-        </pluginRepository>
-    </pluginRepositories>
+	<pluginRepositories>
+		<pluginRepository>
+			<id>qameta-releases</id>
+			<url>https://repo.qameta.io/releases</url>
+		</pluginRepository>
+	</pluginRepositories>
 
-    <!-- ================== Dependencies ================== -->
-    <dependencies>
+	<!-- ================== Dependencies ================== -->
+	<dependencies>
 
-        <!-- TestNG -->
-        <dependency>
-            <groupId>org.testng</groupId>
-            <artifactId>testng</artifactId>
-            <version>7.11.0</version>
-        </dependency>
+		<!-- TestNG -->
+		<dependency>
+			<groupId>org.testng</groupId>
+			<artifactId>testng</artifactId>
+			<version>7.11.0</version>
+		</dependency>
 
-        <!-- Allure TestNG Adapter -->
-        <dependency>
-            <groupId>io.qameta.allure</groupId>
-            <artifactId>allure-testng</artifactId>
-            <version>2.29.0</version>
-        </dependency>
+		<!-- Allure TestNG Adapter -->
+		<dependency>
+			<groupId>io.qameta.allure</groupId>
+			<artifactId>allure-testng</artifactId>
+			<version>2.29.0</version>
+		</dependency>
 
-        <!-- ✅ Extent Reports (NEW - CEO Friendly Report) -->
-        <dependency>
-            <groupId>com.aventstack</groupId>
-            <artifactId>extentreports</artifactId>
-            <version>5.1.1</version>
-        </dependency>
+		<!-- ✅ Extent Reports (NEW - CEO Friendly Report) -->
+		<dependency>
+			<groupId>com.aventstack</groupId>
+			<artifactId>extentreports</artifactId>
+			<version>5.1.1</version>
+		</dependency>
 
-        <!-- Selenium -->
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-java</artifactId>
-            <version>4.32.0</version>
-        </dependency>
+		<!-- Selenium -->
+		<dependency>
+			<groupId>org.seleniumhq.selenium</groupId>
+			<artifactId>selenium-java</artifactId>
+			<version>4.32.0</version>
+		</dependency>
 
-        <dependency>
-            <groupId>org.seleniumhq.selenium</groupId>
-            <artifactId>selenium-chrome-driver</artifactId>
-            <version>4.32.0</version>
-        </dependency>
+		<dependency>
+			<groupId>org.seleniumhq.selenium</groupId>
+			<artifactId>selenium-chrome-driver</artifactId>
+			<version>4.32.0</version>
+		</dependency>
 
-        <!-- Utilities -->
-        <dependency>
-            <groupId>commons-io</groupId>
-            <artifactId>commons-io</artifactId>
-            <version>2.19.0</version>
-        </dependency>
+		<!-- Utilities -->
+		<dependency>
+			<groupId>commons-io</groupId>
+			<artifactId>commons-io</artifactId>
+			<version>2.19.0</version>
+		</dependency>
 
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi</artifactId>
-            <version>5.2.3</version>
-        </dependency>
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi</artifactId>
+			<version>5.2.3</version>
+		</dependency>
 
-        <dependency>
-            <groupId>org.apache.poi</groupId>
-            <artifactId>poi-ooxml</artifactId>
-            <version>5.2.3</version>
-        </dependency>
+		<dependency>
+			<groupId>org.apache.poi</groupId>
+			<artifactId>poi-ooxml</artifactId>
+			<version>5.2.3</version>
+		</dependency>
 
-        <!-- poi-ooxml-schemas removed: replaced by poi-ooxml-lite bundled in poi-ooxml 5.x -->
+		<!-- poi-ooxml-schemas removed: replaced by poi-ooxml-lite bundled in
+		poi-ooxml 5.x -->
 
-        <dependency>
-            <groupId>com.github.tomtzook</groupId>
-            <artifactId>javabeans</artifactId>
-            <version>1.7.0</version>
-        </dependency>
+		<dependency>
+			<groupId>com.github.tomtzook</groupId>
+			<artifactId>javabeans</artifactId>
+			<version>1.7.0</version>
+		</dependency>
 
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-collections4</artifactId>
-            <version>4.5.0</version>
-        </dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-collections4</artifactId>
+			<version>4.5.0</version>
+		</dependency>
 
-        <!-- SLF4J API -->
-        <dependency>
-            <groupId>org.slf4j</groupId>
-            <artifactId>slf4j-api</artifactId>
-            <version>2.0.13</version>
-        </dependency>
+		<!-- SLF4J API -->
+		<dependency>
+			<groupId>org.slf4j</groupId>
+			<artifactId>slf4j-api</artifactId>
+			<version>2.0.13</version>
+		</dependency>
 
-        <!-- Log4J2 implementation (replaces EOL log4j 1.2.17) -->
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-api</artifactId>
-            <version>2.23.1</version>
-        </dependency>
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-core</artifactId>
-            <version>2.23.1</version>
-        </dependency>
+		<!-- Log4J2 implementation (replaces EOL log4j 1.2.17) -->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-api</artifactId>
+			<version>2.23.1</version>
+		</dependency>
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-core</artifactId>
+			<version>2.23.1</version>
+		</dependency>
 
-        <!-- SLF4J → Log4J2 binding -->
-        <dependency>
-            <groupId>org.apache.logging.log4j</groupId>
-            <artifactId>log4j-slf4j2-impl</artifactId>
-            <version>2.23.1</version>
-        </dependency>
+		<!-- SLF4J → Log4J2 binding -->
+		<dependency>
+			<groupId>org.apache.logging.log4j</groupId>
+			<artifactId>log4j-slf4j2-impl</artifactId>
+			<version>2.23.1</version>
+		</dependency>
 
-        <dependency>
-            <groupId>io.github.bonigarcia</groupId>
-            <artifactId>webdrivermanager</artifactId>
-            <version>5.8.0</version>
-        </dependency>
+		<dependency>
+			<groupId>io.github.bonigarcia</groupId>
+			<artifactId>webdrivermanager</artifactId>
+			<version>5.8.0</version>
+		</dependency>
 
-        <dependency>
-            <groupId>org.apache.commons</groupId>
-            <artifactId>commons-compress</artifactId>
-            <version>1.24.0</version>
-        </dependency>
+		<dependency>
+			<groupId>org.apache.commons</groupId>
+			<artifactId>commons-compress</artifactId>
+			<version>1.24.0</version>
+		</dependency>
 
-        <dependency>
-            <groupId>io.appium</groupId>
-            <artifactId>java-client</artifactId>
-            <version>9.1.0</version>
-        </dependency>
+		<dependency>
+			<groupId>io.appium</groupId>
+			<artifactId>java-client</artifactId>
+			<version>9.1.0</version>
+		</dependency>
 
-    </dependencies>
+		<dependency>
+			<groupId>org.aspectj</groupId>
+			<artifactId>aspectjweaver</artifactId>
+			<version>1.9.20.1</version>
+		</dependency>
+		<!-- AssertJ (SoftAssertions) -->
+		<dependency>
+		    <groupId>org.assertj</groupId>
+		    <artifactId>assertj-core</artifactId>
+		    <version>3.25.3</version>
+		    <scope>test</scope>
+		</dependency>
 
-    <!-- ================== Build ================== -->
-    <build>
-        <plugins>
+	</dependencies>
 
-            <!-- Compiler -->
-            <plugin>
-                <artifactId>maven-compiler-plugin</artifactId>
-                <version>3.8.1</version>
-            </plugin>
+	<!-- ================== Build ================== -->
+	<build>
+		<plugins>
 
-            <!-- ================== Surefire Plugin ================== -->
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.5.3</version>
+			<!-- Compiler -->
+			<plugin>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<version>3.8.1</version>
+			</plugin>
 
-                <configuration>
+			<!-- ================== Surefire Plugin ================== -->
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.5.3</version>
 
-                    <!-- Allow report generation even if tests fail -->
-                    <testFailureIgnore>true</testFailureIgnore>
+				<configuration>
 
-                    <!-- TestNG suite <groups>${groups}</groups> -->
-                    <suiteXmlFiles>
-                        <suiteXmlFile>${suiteXml}</suiteXmlFile>
-                    </suiteXmlFiles>
-					 
-               <!-- AspectJ weaving for Allure -->
-                    <argLine>
-                        -javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
-                    </argLine>
+					<!-- Allow report generation even if tests fail -->
+					<testFailureIgnore>true</testFailureIgnore>
 
-                    <forkCount>1</forkCount>
-                    <reuseForks>true</reuseForks>
+					<!-- TestNG suite <groups>${groups}</groups> -->
+					<suiteXmlFiles>
+						<suiteXmlFile>${suiteXml}</suiteXmlFile>
+					</suiteXmlFiles>
 
-                    <!-- Parallel execution — controlled via Jenkins parameters -->
-                    <!-- parallel: none (sequential) | methods | tests | classes -->
-                    <!-- threadCount: 1 (sequential) | 2 | 4 | 8 -->
-                    <parallel>${parallel}</parallel>
-                    <threadCount>${threadCount}</threadCount>
-                    <perCoreThreadCount>false</perCoreThreadCount>
+					<!-- AspectJ weaving for Allure -->
+					<argLine>
+						-javaagent:"${settings.localRepository}/org/aspectj/aspectjweaver/${aspectj.version}/aspectjweaver-${aspectj.version}.jar"
+					</argLine>
 
-                </configuration>
+					<forkCount>1</forkCount>
+					<reuseForks>true</reuseForks>
 
-                <dependencies>
-                    <dependency>
-                        <groupId>org.aspectj</groupId>
-                        <artifactId>aspectjweaver</artifactId>
-                        <version>${aspectj.version}</version>
-                    </dependency>
-                </dependencies>
-            </plugin>
+					<!-- Parallel execution — controlled via Jenkins parameters -->
+					<!-- parallel: none (sequential) | methods | tests | classes -->
+					<!-- threadCount: 1 (sequential) | 2 | 4 | 8 -->
+					<parallel>${parallel}</parallel>
+					<threadCount>${threadCount}</threadCount>
+					<perCoreThreadCount>false</perCoreThreadCount>
 
-            <!-- ================== Allure Maven Plugin ================== -->
-            <plugin>
-                <groupId>io.qameta.allure</groupId>
-                <artifactId>allure-maven</artifactId>
-                <version>${allure.maven.plugin.version}</version>
+				</configuration>
 
-                <configuration>
-                    <reportVersion>${allure.report.version}</reportVersion>
-                    <resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
-                    <reportDirectory>${project.build.directory}/allure-report</reportDirectory>
-                </configuration>
+				<dependencies>
+					<dependency>
+						<groupId>org.aspectj</groupId>
+						<artifactId>aspectjweaver</artifactId>
+						<version>${aspectj.version}</version>
+					</dependency>
+				</dependencies>
+			</plugin>
 
-                <executions>
-                    <execution>
-                        <phase>verify</phase>
-                        <goals>
-                            <goal>report</goal>
-                        </goals>
-                    </execution>
-                </executions>
-            </plugin>
+			<!-- ================== Allure Maven Plugin ================== -->
+			<plugin>
+				<groupId>io.qameta.allure</groupId>
+				<artifactId>allure-maven</artifactId>
+				<version>${allure.maven.plugin.version}</version>
 
-        </plugins>
-    </build>
+				<configuration>
+					<reportVersion>${allure.report.version}</reportVersion>
+					<resultsDirectory>${project.build.directory}/allure-results</resultsDirectory>
+					<reportDirectory>${project.build.directory}/allure-report</reportDirectory>
+				</configuration>
 
-    <!-- ================== Profiles ================== -->
-    <profiles>
-        <profile>
-            <id>Regression</id>
-            <activation>
-                <activeByDefault>false</activeByDefault>
-            </activation>
-        </profile>
-    </profiles>
+				<executions>
+					<execution>
+						<phase>verify</phase>
+						<goals>
+							<goal>report</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+
+		</plugins>
+	</build>
+
+	<!-- ================== Profiles ================== -->
+	<profiles>
+		<profile>
+			<id>Regression</id>
+			<activation>
+				<activeByDefault>false</activeByDefault>
+			</activation>
+		</profile>
+	</profiles>
 
 </project>

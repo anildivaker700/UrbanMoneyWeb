@@ -1,0 +1,34 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Broken Links Validation Suite" verbose="1">
+
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+        <listener class-name="utils.RetryResultCleaner"/>
+    </listeners>
+
+    <!-- Run both: HTTP-level check + real Chrome browser check -->
+    <test name="HTTP Status Check (no browser)">
+        <groups>
+            <run>
+                <exclude name="browser-check"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="urbanMoney.BrokenURLTest"/>
+        </classes>
+    </test>
+
+    <test name="Browser Load Check (Chrome)">
+        <groups>
+            <run>
+                <include name="browser-check"/>
+            </run>
+        </groups>
+        <classes>
+            <class name="urbanMoney.BrokenURLTest"/>
+        </classes>
+    </test>
+
+</suite>
