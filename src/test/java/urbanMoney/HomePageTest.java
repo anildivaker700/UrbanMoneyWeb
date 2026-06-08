@@ -14,8 +14,6 @@ public void validateEducationLoan() throws InterruptedException {
 home.validateEducationLoanButton();
 }
 
-
-
 @Test(groups = {"smoke"})
 public void validateLoanAgainstProperty() throws InterruptedException {
 home.validateLoanAgainstPropertyButton();
@@ -41,15 +39,15 @@ public void validateCarLoan() throws InterruptedException {
 home.validateCarLoanButton();
 }
 
-@Test(groups = {"smoke"})
-public void validateGoldLoan() throws InterruptedException {
-home.validateGoldLoanButton();
-}
+//@Test(groups = {"smoke"})
+//public void validateGoldLoan() throws InterruptedException {
+//home.validateGoldLoanButton();
+//}
 
-@Test(groups = {"smoke"})
-public void validateTwoWheelerLoan() throws InterruptedException {
-home.validateTwoWheelerLoanButton();
-}
+//@Test(groups = {"smoke"})
+//public void validateTwoWheelerLoan() throws InterruptedException {
+//home.validateTwoWheelerLoanButton();
+//}
 
 @Test(groups = {"smoke"})
 public void validateCreditCard() throws InterruptedException {

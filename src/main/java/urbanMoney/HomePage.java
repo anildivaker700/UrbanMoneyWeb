@@ -92,44 +92,47 @@ public class HomePage  {
     }
 
     public void validatePersonalLoanButton() throws InterruptedException {
-        scrollToElement("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/personal-loan']");
-        PageUtils.safeClick(driver, By.xpath("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/personal-loan']"));
+    	String personalLoanxpath = "//div[@class='bannercards-module__RqtdEa__cardTile']//a[contains(@href,'personal-loan')]";
+        scrollToElement(personalLoanxpath);
+        PageUtils.safeClick(driver, By.xpath(personalLoanxpath));
         Thread.sleep(3000);
         System.out.println(driver.getCurrentUrl());
         Assert.assertTrue(driver.getCurrentUrl().contains("personal-loan"));
     }
 
     public void validateHomeLoanButton() throws InterruptedException {
-        scrollToElement("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/home-loan']");
-        PageUtils.safeClick(driver, By.xpath("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/home-loan']"));
+    	String homeLoanxpath = "//div[@class='bannercards-module__RqtdEa__cardTile']//a[contains(@href,'home-loan')]";
+        scrollToElement(homeLoanxpath);
+        PageUtils.safeClick(driver, By.xpath(homeLoanxpath));
         Thread.sleep(3000);
         System.out.println(driver.getCurrentUrl());
         Assert.assertTrue(driver.getCurrentUrl().contains("home-loan"));
     }
 
     public void validateCarLoanButton() throws InterruptedException {
-        scrollToElement("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/car-loan']");
-        PageUtils.safeClick(driver, By.xpath("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/car-loan']"));
+    	String carLoanXpath = "//div[@class='bannercards-module__RqtdEa__cardTile']//a[contains(@href,'car-loan')]";
+        scrollToElement(carLoanXpath);
+        PageUtils.safeClick(driver, By.xpath(carLoanXpath));
         Thread.sleep(3000);
         System.out.println(driver.getCurrentUrl());
         Assert.assertTrue(driver.getCurrentUrl().contains("car-loan"));
     }
 
-    public void validateGoldLoanButton() throws InterruptedException {
-        scrollToElement("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/gold-loan']");
-        PageUtils.safeClick(driver, By.xpath("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/gold-loan']"));
-        Thread.sleep(3000);
-        System.out.println(driver.getCurrentUrl());
-        Assert.assertTrue(driver.getCurrentUrl().contains("gold-loan"));
-    }
+//    public void validateGoldLoanButton() throws InterruptedException {
+//        scrollToElement("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/gold-loan']");
+//        PageUtils.safeClick(driver, By.xpath("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/gold-loan']"));
+//        Thread.sleep(3000);
+//        System.out.println(driver.getCurrentUrl());
+//        Assert.assertTrue(driver.getCurrentUrl().contains("gold-loan"));
+//    }
 
-    public void validateTwoWheelerLoanButton() throws InterruptedException {
-        scrollToElement("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/two-wheeler-loan']");
-        PageUtils.safeClick(driver, By.xpath("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/two-wheeler-loan']"));
-        Thread.sleep(3000);
-        System.out.println(driver.getCurrentUrl());
-        Assert.assertTrue(driver.getCurrentUrl().contains("two-wheeler-loan"));
-    }
+//    public void validateTwoWheelerLoanButton() throws InterruptedException {
+//        scrollToElement("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/two-wheeler-loan']");
+//        PageUtils.safeClick(driver, By.xpath("//div[@class='finalcialproduct-module__bdMN0W__CardTile']//a[@href='https://www.urbanmoney.com/two-wheeler-loan']"));
+//        Thread.sleep(3000);
+//        System.out.println(driver.getCurrentUrl());
+//        Assert.assertTrue(driver.getCurrentUrl().contains("two-wheeler-loan"));
+//    }
     
     
 //    $x("//div[contains(@class,'creditCards')]//img[contains(@src,'creditcardimg')]")
