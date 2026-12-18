@@ -1,0 +1,27 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="UrbanMoney-CalculatorsSuite">
+    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+    </listeners>
+    <test name="All14CalculatorPages">
+        <classes>
+            <class name="urbanMoney.calculators.CalculatorHubPageTest"/>
+            <class name="urbanMoney.calculators.HomeLoanEmiCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.PersonalLoanEmiCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.PersonalLoanEligibilityCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.HomeLoanEligibilityCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.PersonalLoanPrePaymentCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.HomeLoanPrePaymentCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.PersonalLoanBalanceTransferCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.HomeLoanBalanceTransferCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.HomeLoanTaxBenefitCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.BikeLoanEmiCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.CarLoanEmiCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.UsedCarLoanEmiCalculatorPageTest"/>
+            <class name="urbanMoney.calculators.EducationLoanEmiCalculatorPageTest"/>
+        </classes>
+    </test>
+</suite>

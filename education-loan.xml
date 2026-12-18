@@ -1,0 +1,14 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="UrbanMoney-EducationLoanSuite">
+    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+    </listeners>
+    <test name="EducationLoanPageTests">
+        <classes>
+            <class name="urbanMoney.EducationLoanPageTest"/>
+        </classes>
+    </test>
+</suite>

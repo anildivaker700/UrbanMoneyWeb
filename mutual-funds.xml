@@ -1,0 +1,30 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="UrbanMoney-MutualFundsSuite">
+    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+    </listeners>
+    <test name="All17MutualFundsPages">
+        <classes>
+            <class name="urbanMoney.mutualfunds.MutualFundsHubPageTest"/>
+            <class name="urbanMoney.mutualfunds.ExploreMutualFundsPageTest"/>
+            <class name="urbanMoney.mutualfunds.MutualFundAmcPageTest"/>
+            <class name="urbanMoney.mutualfunds.MutualFundGuidesPageTest"/>
+            <class name="urbanMoney.mutualfunds.MutualFundSectorsPageTest"/>
+            <class name="urbanMoney.mutualfunds.MutualFundCategoriesPageTest"/>
+            <class name="urbanMoney.mutualfunds.EquityMutualFundsPageTest"/>
+            <class name="urbanMoney.mutualfunds.DebtMutualFundsPageTest"/>
+            <class name="urbanMoney.mutualfunds.HybridMutualFundsPageTest"/>
+            <class name="urbanMoney.mutualfunds.LargeCapFundsPageTest"/>
+            <class name="urbanMoney.mutualfunds.MidCapFundsPageTest"/>
+            <class name="urbanMoney.mutualfunds.SmallCapFundsPageTest"/>
+            <class name="urbanMoney.mutualfunds.FlexiCapFundsPageTest"/>
+            <class name="urbanMoney.mutualfunds.AllMfCalculatorsPageTest"/>
+            <class name="urbanMoney.mutualfunds.SipCalculatorPageTest"/>
+            <class name="urbanMoney.mutualfunds.LumpsumCalculatorPageTest"/>
+            <class name="urbanMoney.mutualfunds.SipAndLumpsumCalculatorPageTest"/>
+        </classes>
+    </test>
+</suite>

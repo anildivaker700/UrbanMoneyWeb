@@ -397,6 +397,44 @@ public void validateToolAndUtility() throws InterruptedException {
     home.validateKnowledgeHub();
 }
 
+// =========================================================================
+// Missing Homepage Segments Tests (Added at the end without modifying above)
+// =========================================================================
+
+@Test(groups = {"smoke"})
+public void validateTopBannerMutualFundsCard() throws InterruptedException {
+    home.validateTopBannerMutualFundsCard();
+}
+
+@Test(groups = {"smoke"})
+public void validateFreeCibilBannerCTA() throws InterruptedException {
+    home.validateFreeCibilBannerCTA();
+}
+
+@Test(groups = {"smoke"})
+public void validateGrowYourWealthMutualFunds() throws InterruptedException {
+    home.validateGrowYourWealthMutualFunds();
+}
+
+@Test(groups = {"smoke"})
+public void validateMutualFundsCardSection() throws InterruptedException {
+    home.validateMutualFundsCardSection();
+}
+
+@Test(groups = {"smoke"})
+public void validateInlineFinancialCalculatorWidget() throws InterruptedException {
+    home.validateInlineFinancialCalculatorWidget();
+}
+
+@Test(groups = {"smoke"})
+public void validateTrustedPartnersAppLinks() throws InterruptedException {
+    home.validateTrustedPartnersAppLinks();
+}
+
+@Test(groups = {"smoke"})
+public void validateCustomerTestimonialsSection() throws InterruptedException {
+    home.validateCustomerTestimonialsSection();
+}
 
 }
 

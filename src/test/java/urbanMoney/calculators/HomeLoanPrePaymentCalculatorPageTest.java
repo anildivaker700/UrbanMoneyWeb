@@ -1,0 +1,50 @@
+package urbanMoney.calculators;
+
+import org.testng.Assert;
+import org.testng.annotations.BeforeMethod;
+import org.testng.annotations.Test;
+import utils.BaseTest1;
+
+public class HomeLoanPrePaymentCalculatorPageTest extends BaseTest1 {
+
+    private HomeLoanPrePaymentCalculatorPage page;
+
+    @BeforeMethod(alwaysRun = true)
+    public void initPage() {
+        page = new HomeLoanPrePaymentCalculatorPage(driver);
+        page.open();
+    }
+
+    @Test(priority = 1, groups = {"smoke", "regression"}, description = "Validate Home Loan Prepayment EMI Calculator URL, title, H1, and Breadcrumb")
+    public void validateUrlTitleHeadingAndBreadcrumb() {
+        Assert.assertTrue(page.getPageUrl().contains("/home-loan/pre-payment-calculator"));
+        Assert.assertFalse(page.getPageTitle().isBlank());
+        Assert.assertEquals(page.getHeadingText(), "Home Loan Prepayment EMI Calculator");
+        Assert.assertTrue(page.isBreadcrumbDisplayed());
+        Assert.assertTrue(page.isHomeBreadcrumbLinkPresent());
+    }
+
+    @Test(priority = 2, groups = {"smoke", "regression"}, description = "Validate all 5 Home Loan Prepayment sliders and live recalculation")
+    public void validatePrePaymentRecalculation() {
+        Assert.assertTrue(page.areAllSlidersInteractive(5), "Expected all 5 range sliders to be enabled");
+        String before = page.getCalculatedRupeeSnapshot();
+        page.updatePrePaymentInputs("4000000", "15", "8.75");
+        String after = page.getCalculatedRupeeSnapshot();
+        System.out.println("HL Prepayment before: " + before + " -> after: " + after);
+        Assert.assertFalse(after.isBlank());
+        Assert.assertNotEquals(after, before, "Calculated prepayment values should update");
+    }
+
+    @Test(priority = 3, groups = {"regression"}, description = "Validate Loan-Type Switcher, Schedule Table, SEO content, FAQs, CTA modal, and Disclaimer")
+    public void validateFaqsAndDisclaimer() {
+        Assert.assertTrue(page.clickLoanTypeSwitcher("personalLoan"), "Should switch to Personal Loan radio");
+        Assert.assertTrue(page.clickLoanTypeSwitcher("businessLoan"), "Should switch to Business Loan radio");
+        Assert.assertTrue(page.clickLoanTypeSwitcher("homeLoan"), "Should switch back to Home Loan radio");
+        Assert.assertTrue(page.getTablesCount() > 0, "Expected prepayment schedule/summary table");
+        Assert.assertTrue(page.isSeoContentDisplayed(), "SEO content should be displayed");
+        Assert.assertTrue(page.verifyApplyNowModalIfPresent(), "Apply Now CTA modal should work cleanly if present");
+        Assert.assertTrue(page.getFaqQuestionsCount() >= 5, "Expected FAQ questions");
+        Assert.assertTrue(page.expandFirstFaqAndVerifyAnswer(), "FAQ should expand");
+        Assert.assertTrue(page.isDisclaimerDisplayed(), "Disclaimer should be displayed");
+    }
+}

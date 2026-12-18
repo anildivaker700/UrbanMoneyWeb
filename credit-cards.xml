@@ -1,0 +1,27 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="UrbanMoney-CreditCardsSuite">
+    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+    </listeners>
+    <test name="All14CreditCardPages">
+        <classes>
+            <class name="urbanMoney.creditcards.CreditCardHubPageTest"/>
+            <class name="urbanMoney.creditcards.HdfcCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.YesBankCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.AxisCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.SbiCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.AuSmallFinanceCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.IndusIndCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.BobCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.KiwiCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.TataNeuCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.RblCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.ScapiaCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.ZaggleCreditCardPageTest"/>
+            <class name="urbanMoney.creditcards.SalarySeCreditCardPageTest"/>
+        </classes>
+    </test>
+</suite>

@@ -28,6 +28,22 @@ public class BaseTest1 {
     protected Properties prop = new Properties();
     private FileReader fr;
     protected HomePage home;
+    protected FooterNavigation footer;
+    protected HeaderNavigation header;
+    protected BecomePartner partner;
+    protected Login login;
+    protected LoansPage loans;
+    protected PersonalLoanPage personalLoan;
+    protected HomeLoanPage homeLoan;
+    protected BusinessLoanPage businessLoan;
+    protected LoanAgainstPropertyPage lap;
+    protected CarLoanPage carLoan;
+    protected UsedCarLoanPage usedCarLoan;
+    protected TwoWheelerLoanPage twoWheelerLoan;
+    protected CommercialVehicleLoanPage commercialVehicleLoan;
+    protected EducationLoanPage educationLoan;
+    protected CreditScorePage creditScore;
+    protected CibilCreditScorePage cibilScore;
    
     private String getProperty(String key) {
         String systemValue = System.getProperty(key);
@@ -87,6 +103,22 @@ public class BaseTest1 {
         DriverManager.setDriver(driver);
         log.info("Browser '{}' started — env: {}, url: {}", browser, env, appUrl);
         home       = new HomePage(driver);
+        footer = new FooterNavigation(driver); 
+        header = new HeaderNavigation(driver);
+        partner = new BecomePartner(driver);
+        login = new Login(driver);
+        loans = new LoansPage(driver);
+        personalLoan = new PersonalLoanPage(driver);
+        homeLoan = new HomeLoanPage(driver);
+        businessLoan = new BusinessLoanPage(driver);
+        lap = new LoanAgainstPropertyPage(driver);
+        carLoan = new CarLoanPage(driver);
+        usedCarLoan = new UsedCarLoanPage(driver);
+        twoWheelerLoan = new TwoWheelerLoanPage(driver);
+        commercialVehicleLoan = new CommercialVehicleLoanPage(driver);
+        educationLoan = new EducationLoanPage(driver);
+        creditScore = new CreditScorePage(driver);
+        cibilScore = new CibilCreditScorePage(driver);
   }
 
     @AfterMethod(alwaysRun = true)

@@ -1,0 +1,15 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<suite name="Urban Money - Personal Loan Apply Journey Suite" verbose="2">
+    <parameter name="browser" value="chrome"/>
+    <listeners>
+        <listener class-name="utils.ExtentTestListener"/>
+        <listener class-name="io.qameta.allure.testng.AllureTestNg"/>
+        <listener class-name="utils.RetryListener"/>
+    </listeners>
+
+    <test name="Personal Loan Apply Now Journey - All Positive, Negative and Edge Cases">
+        <classes>
+            <class name="urbanMoney.personalLoanJourney.PersonalLoanApplyJourneyTest"/>
+        </classes>
+    </test>
+</suite>

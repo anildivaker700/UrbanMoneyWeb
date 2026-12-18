@@ -7,38 +7,127 @@ public class FooterNavigationTest extends BaseTest1 {
 
     @Test(groups = {"smoke"})
     public void validateAboutUsPage() throws InterruptedException {
-        home.validateLinkFromHomePage("/about-us", "about-us");
+        footer.validateLinkFromHomePage("/about-us", "about-us");
     }
 
     @Test(groups = {"smoke"})
     public void validateContactUsPage() throws InterruptedException {
-        home.validateLinkFromHomePage("/contact-us", "contact-us");
+    	footer.validateLinkFromHomePage("/contact-us", "contact-us");
     }
 
     @Test(groups = {"smoke"})
     public void validateCareersPage() throws InterruptedException {
-        home.validateLinkFromHomePage("/careers", "careers");
+    	footer.validateLinkFromHomePage("/careers", "careers");
     }
 
     @Test(groups = {"smoke"})
     public void validateBecomeAPartnerPage() throws InterruptedException {
-        home.validateLinkFromHomePage("/become-a-partner", "become-a-partner");
+    	footer.validateLinkFromHomePage("/become-a-partner", "become-a-partner");
     }
 
     @Test(groups = {"smoke"})
     public void validateFaqsPage() throws InterruptedException {
-        home.validateLinkFromHomePage("/faqs", "faqs");
+    	footer.validateLinkFromHomePage("/faqs", "faqs");
     }
 
     @Test(groups = {"smoke"})
     public void validatePrivacyPolicyPage() throws InterruptedException {
-        home.validateLinkFromHomePage(
+    	footer.validateLinkFromHomePage(
             "https://www.urbanmoney.com/privacy-policy", "privacy-policy");
     }
 
     @Test(groups = {"smoke"})
     public void validateTermsAndConditionsPage() throws InterruptedException {
-        home.validateLinkFromHomePage(
+    	footer.validateLinkFromHomePage(
             "https://www.urbanmoney.com/terms-and-conditions", "terms-and-conditions");
     }
+    
+    
+//    --------------------------------------------------------**------------------------------------------------------------
+    
+    
+    
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterHomeLoan() throws InterruptedException {
+        footer.validateFooterHomeLoan();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterPersonalLoan() throws InterruptedException {
+        footer.validateFooterPersonalLoan();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterBusinessLoan() throws InterruptedException {
+        footer.validateFooterBusinessLoan();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterCarLoan() throws InterruptedException {
+        footer.validateFooterCarLoan();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterLAP() throws InterruptedException {
+        footer.validateFooterLAP();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterTwoWheelerLoan() throws InterruptedException {
+        footer.validateFooterTwoWheelerLoan();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterCommercialVehicleLoan() throws InterruptedException {
+        footer.validateFooterCommercialVehicleLoan();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterEducationLoan() throws InterruptedException {
+        footer.validateFooterEducationLoan();
+    }
+     
+    @Test(groups = {"smoke"})
+    public void validateFooterSquareYards() throws InterruptedException {
+        footer.validateFooterSquareYards();
+    }
+        
+    @Test(groups = {"smoke"})
+    public void validateFooterSquareYardsCanada() throws InterruptedException {
+        footer.validateFooterSquareYardsCanada();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterSquareYardsAustralia() throws InterruptedException {
+        footer.validateFooterSquareYardsAustralia();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterSquareYardsUAE() throws InterruptedException {
+        footer.validateFooterSquareYardsUAE();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterInteriorCompany() throws InterruptedException {
+        footer.validateFooterInteriorCompany();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterUrbanMoneyAustralia() throws InterruptedException {
+        footer.validateFooterUrbanMoneyAustralia();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterPropVR() throws InterruptedException {
+        footer.validateFooterPropVR();
+    }
+    
+    @Test(groups = {"smoke"})
+    public void validateFooterAllLinks() throws InterruptedException {
+        footer.validateFooterAllLinks();
+    }
+    
+    
+    
 }
