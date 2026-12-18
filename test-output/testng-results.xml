@@ -1,35 +1,324 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<testng-results ignored="0" total="1" passed="1" failed="0" skipped="0">
+<testng-results ignored="0" total="11" passed="10" failed="1" skipped="0">
   <reporter-output>
   </reporter-output>
-  <suite started-at="2026-05-12T12:19:50 IST" name="Default suite" finished-at="2026-05-12T12:20:10 IST" duration-ms="20204">
+  <suite started-at="2026-12-10T12:01:52 IST" name="Default suite" finished-at="2026-12-10T12:10:02 IST" duration-ms="489885">
     <groups>
+      <group name="regression">
+        <method signature="LoansPageTest.validateLoansPageUrlTitleAndHeading()[pri:1, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateLoansPageUrlTitleAndHeading" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateLoansPageBreadcrumb()[pri:2, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateLoansPageBreadcrumb" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateCategoryTabs()[pri:3, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateCategoryTabs" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validatePersonalLoanSection()[pri:4, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validatePersonalLoanSection" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateHomeLoanSection()[pri:5, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateHomeLoanSection" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateLoanAgainstPropertySection()[pri:6, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateLoanAgainstPropertySection" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateBusinessLoanSection()[pri:7, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateBusinessLoanSection" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateEducationLoanSection()[pri:8, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateEducationLoanSection" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateEnquireNowModalOpensAndCloses()[pri:9, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateEnquireNowModalOpensAndCloses" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateFaqSection()[pri:10, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateFaqSection" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateBankCardNavigation()[pri:11, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateBankCardNavigation" class="urbanMoney.LoansPageTest"/>
+      </group> <!-- regression -->
       <group name="smoke">
-        <method signature="HomePageTest.validateToPrintFooterLinksHomePageAboutUs()[pri:0, instance:squareyards.HomePageTest@4b325930]" name="validateToPrintFooterLinksHomePageAboutUs" class="squareyards.HomePageTest"/>
+        <method signature="LoansPageTest.validateLoansPageUrlTitleAndHeading()[pri:1, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateLoansPageUrlTitleAndHeading" class="urbanMoney.LoansPageTest"/>
+        <method signature="LoansPageTest.validateEnquireNowModalOpensAndCloses()[pri:9, instance:urbanMoney.LoansPageTest@cc9ef8d]" name="validateEnquireNowModalOpensAndCloses" class="urbanMoney.LoansPageTest"/>
       </group> <!-- smoke -->
     </groups>
-    <test started-at="2026-05-12T12:19:50 IST" name="Default test" finished-at="2026-05-12T12:20:10 IST" duration-ms="20204">
-      <class name="squareyards.HomePageTest">
-        <test-method is-config="true" signature="setup()[pri:0, instance:squareyards.HomePageTest@4b325930]" started-at="2026-05-12T12:19:50 IST" name="setup" finished-at="2026-05-12T12:20:02 IST" duration-ms="11230" status="PASS">
+    <test started-at="2026-12-10T12:01:52 IST" name="Default test" finished-at="2026-12-10T12:10:02 IST" duration-ms="489885">
+      <class name="urbanMoney.LoansPageTest">
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:01:53 IST" name="setup" finished-at="2026-12-10T12:02:26 IST" duration-ms="33634" status="PASS">
           <reporter-output>
           </reporter-output>
         </test-method> <!-- setup -->
-        <test-method signature="validateToPrintFooterLinksHomePageAboutUs()[pri:0, instance:squareyards.HomePageTest@4b325930]" started-at="2026-05-12T12:20:02 IST" name="validateToPrintFooterLinksHomePageAboutUs" finished-at="2026-05-12T12:20:09 IST" duration-ms="6794" status="PASS">
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:02:29 IST" name="openLoansPage" finished-at="2026-12-10T12:02:35 IST" duration-ms="6413" status="PASS">
           <reporter-output>
           </reporter-output>
-        </test-method> <!-- validateToPrintFooterLinksHomePageAboutUs -->
-        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:squareyards.HomePageTest@4b325930]" started-at="2026-05-12T12:20:09 IST" name="tearDown" finished-at="2026-05-12T12:20:10 IST" duration-ms="1657" status="PASS">
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateLoansPageUrlTitleAndHeading()[pri:1, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:02:35 IST" name="validateLoansPageUrlTitleAndHeading" description="Validate Loans page URL, title and H1 heading" finished-at="2026-12-10T12:02:35 IST" duration-ms="407" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateLoansPageUrlTitleAndHeading -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:02:35 IST" name="tearDown" finished-at="2026-12-10T12:02:40 IST" duration-ms="5017" status="PASS">
           <params>
             <param index="0">
               <value>
-                <![CDATA[[TestResult name=validateToPrintFooterLinksHomePageAboutUs status=SUCCESS method=HomePageTest.validateToPrintFooterLinksHomePageAboutUs()[pri:0, instance:squareyards.HomePageTest@4b325930] output={null}]]]>
+                <![CDATA[[TestResult name=validateLoansPageUrlTitleAndHeading status=SUCCESS method=LoansPageTest.validateLoansPageUrlTitleAndHeading()[pri:1, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
               </value>
             </param>
           </params>
           <reporter-output>
           </reporter-output>
         </test-method> <!-- tearDown -->
-      </class> <!-- squareyards.HomePageTest -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:02:41 IST" name="setup" finished-at="2026-12-10T12:03:07 IST" duration-ms="26602" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:03:07 IST" name="openLoansPage" finished-at="2026-12-10T12:03:13 IST" duration-ms="6048" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateLoansPageBreadcrumb()[pri:2, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:03:13 IST" name="validateLoansPageBreadcrumb" description="Validate Breadcrumb structure on Loans page" finished-at="2026-12-10T12:03:13 IST" duration-ms="218" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateLoansPageBreadcrumb -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:03:13 IST" name="tearDown" finished-at="2026-12-10T12:03:17 IST" duration-ms="3518" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validateLoansPageBreadcrumb status=SUCCESS method=LoansPageTest.validateLoansPageBreadcrumb()[pri:2, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:03:17 IST" name="setup" finished-at="2026-12-10T12:03:46 IST" duration-ms="29487" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:03:46 IST" name="openLoansPage" finished-at="2026-12-10T12:03:52 IST" duration-ms="5902" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateCategoryTabs()[pri:3, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:03:52 IST" name="validateCategoryTabs" description="Validate category anchor tabs (Personal, Home, LAP, Business, Education)" finished-at="2026-12-10T12:03:53 IST" duration-ms="793" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateCategoryTabs -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:03:53 IST" name="tearDown" finished-at="2026-12-10T12:03:58 IST" duration-ms="4812" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validateCategoryTabs status=SUCCESS method=LoansPageTest.validateCategoryTabs()[pri:3, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:03:58 IST" name="setup" finished-at="2026-12-10T12:04:41 IST" duration-ms="42526" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:04:41 IST" name="openLoansPage" finished-at="2026-12-10T12:04:48 IST" duration-ms="6883" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validatePersonalLoanSection()[pri:4, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:04:48 IST" name="validatePersonalLoanSection" description="Validate Personal Loan section and bank offer cards" finished-at="2026-12-10T12:04:50 IST" duration-ms="2555" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validatePersonalLoanSection -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:04:52 IST" name="tearDown" finished-at="2026-12-10T12:04:58 IST" duration-ms="5475" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validatePersonalLoanSection status=SUCCESS method=LoansPageTest.validatePersonalLoanSection()[pri:4, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:04:58 IST" name="setup" finished-at="2026-12-10T12:05:29 IST" duration-ms="31384" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:05:29 IST" name="openLoansPage" finished-at="2026-12-10T12:05:35 IST" duration-ms="5882" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateHomeLoanSection()[pri:5, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:05:35 IST" name="validateHomeLoanSection" description="Validate Home Loan section and bank offer cards" finished-at="2026-12-10T12:05:38 IST" duration-ms="2957" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateHomeLoanSection -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:05:38 IST" name="tearDown" finished-at="2026-12-10T12:05:43 IST" duration-ms="5282" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validateHomeLoanSection status=SUCCESS method=LoansPageTest.validateHomeLoanSection()[pri:5, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:05:43 IST" name="setup" finished-at="2026-12-10T12:06:16 IST" duration-ms="32796" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:06:16 IST" name="openLoansPage" finished-at="2026-12-10T12:06:22 IST" duration-ms="6165" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateLoanAgainstPropertySection()[pri:6, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:06:22 IST" name="validateLoanAgainstPropertySection" description="Validate Loan Against Property section and bank offer cards" finished-at="2026-12-10T12:06:25 IST" duration-ms="2394" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateLoanAgainstPropertySection -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:06:25 IST" name="tearDown" finished-at="2026-12-10T12:06:30 IST" duration-ms="4867" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validateLoanAgainstPropertySection status=SUCCESS method=LoansPageTest.validateLoanAgainstPropertySection()[pri:6, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:06:30 IST" name="setup" finished-at="2026-12-10T12:07:02 IST" duration-ms="32120" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:07:02 IST" name="openLoansPage" finished-at="2026-12-10T12:07:08 IST" duration-ms="6499" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateBusinessLoanSection()[pri:7, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:07:08 IST" name="validateBusinessLoanSection" description="Validate Business Loan section and bank offer cards" finished-at="2026-12-10T12:07:11 IST" duration-ms="2471" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateBusinessLoanSection -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:07:11 IST" name="tearDown" finished-at="2026-12-10T12:07:16 IST" duration-ms="4775" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validateBusinessLoanSection status=SUCCESS method=LoansPageTest.validateBusinessLoanSection()[pri:7, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:07:16 IST" name="setup" finished-at="2026-12-10T12:07:45 IST" duration-ms="29420" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:07:45 IST" name="openLoansPage" finished-at="2026-12-10T12:07:51 IST" duration-ms="5496" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateEducationLoanSection()[pri:8, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:07:51 IST" name="validateEducationLoanSection" description="Validate Education Loan section and bank offer cards" finished-at="2026-12-10T12:07:53 IST" duration-ms="2426" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateEducationLoanSection -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:07:53 IST" name="tearDown" finished-at="2026-12-10T12:07:58 IST" duration-ms="4520" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validateEducationLoanSection status=SUCCESS method=LoansPageTest.validateEducationLoanSection()[pri:8, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:07:58 IST" name="setup" finished-at="2026-12-10T12:08:26 IST" duration-ms="28615" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:08:26 IST" name="openLoansPage" finished-at="2026-12-10T12:08:31 IST" duration-ms="4990" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateEnquireNowModalOpensAndCloses()[pri:9, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:08:31 IST" name="validateEnquireNowModalOpensAndCloses" description="Validate Enquire Now modal opens with mobile input and can be closed" finished-at="2026-12-10T12:08:33 IST" duration-ms="1404" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateEnquireNowModalOpensAndCloses -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:08:33 IST" name="tearDown" finished-at="2026-12-10T12:08:38 IST" duration-ms="5039" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validateEnquireNowModalOpensAndCloses status=SUCCESS method=LoansPageTest.validateEnquireNowModalOpensAndCloses()[pri:9, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:08:38 IST" name="setup" finished-at="2026-12-10T12:09:08 IST" duration-ms="30581" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:09:08 IST" name="openLoansPage" finished-at="2026-12-10T12:09:14 IST" duration-ms="5196" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateFaqSection()[pri:10, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:09:14 IST" name="validateFaqSection" description="Validate FAQ section visibility and questions on Loans page" finished-at="2026-12-10T12:09:14 IST" duration-ms="726" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateFaqSection -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:09:14 IST" name="tearDown" finished-at="2026-12-10T12:09:19 IST" duration-ms="4651" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validateFaqSection status=SUCCESS method=LoansPageTest.validateFaqSection()[pri:10, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+        <test-method is-config="true" signature="setup()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:09:19 IST" name="setup" finished-at="2026-12-10T12:09:48 IST" duration-ms="28884" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- setup -->
+        <test-method is-config="true" signature="openLoansPage()[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:09:48 IST" name="openLoansPage" finished-at="2026-12-10T12:09:54 IST" duration-ms="5959" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- openLoansPage -->
+        <test-method signature="validateBankCardNavigation()[pri:11, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:09:54 IST" name="validateBankCardNavigation" description="Validate clicking bank card navigates to dedicated bank product page" finished-at="2026-12-10T12:09:57 IST" duration-ms="2928" status="FAIL">
+          <exception class="java.lang.AssertionError">
+            <message>
+              <![CDATA[Expected bank URL to contain '/personal-loan/', but was: https://uat.urbanmoney.com/loans expected [true] but found [false]]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.AssertionError: Expected bank URL to contain '/personal-loan/', but was: https://uat.urbanmoney.com/loans expected [true] but found [false]
+at org.testng.Assert.fail(Assert.java:111)
+at org.testng.Assert.failNotEquals(Assert.java:1590)
+at org.testng.Assert.assertTrue(Assert.java:57)
+at urbanMoney.LoansPageTest.validateBankCardNavigation(LoansPageTest.java:120)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
+at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:62)
+at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
+at java.base/java.lang.reflect.Method.invoke(Method.java:566)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.TestInvoker.invokeMethod(TestInvoker.java:687)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethod(TestInvoker.java:230)
+at org.testng.internal.invokers.MethodRunner.runInSequence(MethodRunner.java:63)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:995)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1541)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.AssertionError -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- validateBankCardNavigation -->
+        <test-method is-config="true" signature="tearDown(org.testng.ITestResult)[pri:0, instance:urbanMoney.LoansPageTest@cc9ef8d]" started-at="2026-12-10T12:09:57 IST" name="tearDown" finished-at="2026-12-10T12:10:02 IST" duration-ms="5418" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[[TestResult name=validateBankCardNavigation status=FAILURE method=LoansPageTest.validateBankCardNavigation()[pri:11, instance:urbanMoney.LoansPageTest@cc9ef8d] output={null}]]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- tearDown -->
+      </class> <!-- urbanMoney.LoansPageTest -->
     </test> <!-- Default test -->
   </suite> <!-- Default suite -->
 </testng-results>

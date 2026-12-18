@@ -69,7 +69,13 @@ public class ExcelUtils {
                 "FirstName", "LastName", "Pincode", "ResidenceType",
                 "EmploymentType", "NetMonthlyIncome", "CompanyName",
                 "LoanAmount", "LoanPurpose", "ValidPrefillPAN", "InvalidFormatValidPAN", "OTP",
-                "Address", "Gender"
+                "Address", "Gender",
+                "Salutation", "MaritalStatus", "FatherFirstName", "FatherLastName",
+                "AddressCategory", "EducationalQualification", "EmployerType",
+                "WorkExpMonths", "OfficeEmail", "RmSearchName", "RmMobile",
+                "RmBranch", "RmEmployeeCode", "TenureMonths",
+                "AddressLine2", "EmployerIndustry", "CompanyType", "TataLoanPurpose", "TataPincode",
+                "MotherFirstName", "MotherLastName"
         };
         String[] firstNames = {
                 "Abhi", "Rahul", "Priya", "Ananya", "Rohan", "Sneha", "Vikram", "Neha", "Amit", "Pooja",
@@ -104,6 +110,22 @@ public class ExcelUtils {
                 "Personal Loan", "Home Loan", "Loan Against Property", "Business Loan",
                 "Credit Card", "Vehicle Loan", "Education Loan", "Wealth"
         };
+        String[] salutations = {"Mr", "Mrs", "Miss"};
+        String[] maritalStatuses = {"Married", "Single", "Divorced", "Widowed"};
+        String[] fatherFirstNames = {"Rajesh", "Suresh", "Ramesh", "Mahesh", "Dinesh"};
+        String[] addressCategories = {"Self Owned", "Rented", "Parental"};
+        String[] eduQualifications = {"Graduate", "Post Graduate", "Professional", "Under Graduate", "Others"};
+        String[] employerTypes = {
+                "Private Limited", "Public Limited", "Government",
+                "Multinational Corporation", "Foreign Company NRI"
+        };
+        String[] workExpMonths = {"24", "36", "48", "60"};
+        String[] tenureMonths = {"24", "36", "48", "60"};
+        String[] addressLine2s = {"Near City Mall", "Sector 18", "Cyber Hub", "Phase 2", "Near Metro Station"};
+        String[] employerIndustries = {"Bank", "BFSI", "Finance", "Healthcare", "Telecom"};
+        String[] companyTypes = {"Private Limited", "Public Limited Company", "Partnership", "Proprietorship", "Trust"};
+        String[] tataLoanPurposes = {"Home Renovation", "Education Purpose", "Marriage", "Medical Expense", "Vacation"};
+        String[] motherFirstNames = {"Sunita", "Anita", "Kavita", "Rekha", "Meena"};
 
         try (Workbook workbook = new XSSFWorkbook()) {
             Sheet sheet = workbook.createSheet("Users");
@@ -128,6 +150,7 @@ public class ExcelUtils {
                 String company = companies[i % companies.length];
                 String loanAmount = loanAmounts[i % loanAmounts.length];
                 String loanPurpose = loanPurposes[i % loanPurposes.length];
+                String officeEmail = fn.toLowerCase() + "." + ln.toLowerCase() + (i + 1) + "@tcs.com";
 
                 Row row = sheet.createRow(i + 1);
                 row.createCell(0).setCellValue(fullName);
@@ -149,6 +172,27 @@ public class ExcelUtils {
                 row.createCell(16).setCellValue("888888");
                 row.createCell(17).setCellValue("House No. " + (101 + i) + ", MG Road, " + city);
                 row.createCell(18).setCellValue(i % 2 == 0 ? "Male" : "Female");
+                row.createCell(19).setCellValue(salutations[i % salutations.length]);
+                row.createCell(20).setCellValue(maritalStatuses[i % maritalStatuses.length]);
+                row.createCell(21).setCellValue(fatherFirstNames[i % fatherFirstNames.length]);
+                row.createCell(22).setCellValue(ln);
+                row.createCell(23).setCellValue(addressCategories[i % addressCategories.length]);
+                row.createCell(24).setCellValue(eduQualifications[i % eduQualifications.length]);
+                row.createCell(25).setCellValue(employerTypes[i % employerTypes.length]);
+                row.createCell(26).setCellValue(workExpMonths[i % workExpMonths.length]);
+                row.createCell(27).setCellValue(officeEmail);
+                row.createCell(28).setCellValue("Amit Kumar Vishwakarma");
+                row.createCell(29).setCellValue("9892286291");
+                row.createCell(30).setCellValue("Navi Mumbai");
+                row.createCell(31).setCellValue("70057652");
+                row.createCell(32).setCellValue(tenureMonths[i % tenureMonths.length]);
+                row.createCell(33).setCellValue(addressLine2s[i % addressLine2s.length]);
+                row.createCell(34).setCellValue(employerIndustries[i % employerIndustries.length]);
+                row.createCell(35).setCellValue(companyTypes[i % companyTypes.length]);
+                row.createCell(36).setCellValue(tataLoanPurposes[i % tataLoanPurposes.length]);
+                row.createCell(37).setCellValue("122001");
+                row.createCell(38).setCellValue(motherFirstNames[i % motherFirstNames.length]);
+                row.createCell(39).setCellValue(ln);
             }
 
             for (int c = 0; c < headers.length; c++) {
