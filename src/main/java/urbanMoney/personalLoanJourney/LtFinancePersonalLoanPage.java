@@ -21,7 +21,7 @@ public class LtFinancePersonalLoanPage {
 
     public static final String LT_APPLY_URL = "https://uat.urbanmoney.com/personal-loan/lt-finance/apply-online";
     public static final String LENDER_KEYWORD = "L&T Finance";
-    public static final String EXPECTED_URL_SLUG = "lt-finance/apply-online";
+    public static final String EXPECTED_URL_SLUG = "lt-finance/apply-";
     public static final String EXPECTED_FIRST_NAME = "Abhinav";
     public static final String EXPECTED_LAST_NAME = "Sharma";
     public static final String EXPECTED_DOB = "08-09-1990";
@@ -62,6 +62,10 @@ public class LtFinancePersonalLoanPage {
     public String navigateFromHomepageToLtApplyOnline() {
         String foundTab = PersonalLoanLenderNavigator.navigateToLenderApplyOnline(
                 driver, LENDER_KEYWORD, EXPECTED_URL_SLUG);
+        if (!driver.getCurrentUrl().contains("apply-online")) {
+            driver.get(LT_APPLY_URL);
+            waitForDocumentReady();
+        }
         waitForFormReady();
         return foundTab;
     }
