@@ -75,6 +75,7 @@ C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\creditcards\AuSmallFinanceCreditCardPageTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\mutualfunds\LumpsumCalculatorPageTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\utils\ConfigReader.java
+C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\businessLoanJourney\IndifiBusinessLoanTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\BankLoanPageTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\HomePageTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\personalLoanJourney\AdityaBirlaFinancePersonalLoanTest.java
@@ -90,9 +91,9 @@ C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\mutualfunds\HybridMutualFundsPageTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\calculators\HomeLoanEmiCalculatorPageTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\utils\ExtentManager.java
-C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\personalLoanJourney\PayMeDomInspector.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\creditcards\SalarySeCreditCardPageTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\creditcards\KiwiCreditCardPageTest.java
+C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\personalLoanJourney\PayMePersonalLoanTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\mutualfunds\ExploreMutualFundsPageTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\creditcards\AxisCreditCardPageTest.java
 C:\Users\sy-user\Downloads\urbanMoney-project-20260515T105148Z-3-001\urbanMoney-project\src\test\java\urbanMoney\mutualfunds\MutualFundsHubPageTest.java

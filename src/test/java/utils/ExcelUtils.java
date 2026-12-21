@@ -77,7 +77,8 @@ public class ExcelUtils {
                 "AddressLine2", "EmployerIndustry", "CompanyType", "TataLoanPurpose", "TataPincode",
                 "MotherFirstName", "MotherLastName",
                 "AadharNumber", "AddressType", "WorkExpYears",
-                "ModeOfSalary", "Locality", "ShortAddress", "BhanixLoanAmount"
+                "ModeOfSalary", "Locality", "ShortAddress", "BhanixLoanAmount",
+                "BusinessTurnover", "PropertyOwnership", "BusinessType", "GstNumber"
         };
         String[] firstNames = {
                 "Abhi", "Rahul", "Priya", "Ananya", "Rohan", "Sneha", "Vikram", "Neha", "Amit", "Pooja",
@@ -133,6 +134,10 @@ public class ExcelUtils {
         String[] modesOfSalary = {"Bank Transfer", "Cash", "Cheque"};
         String[] localities = {"Indira Nagar", "Sector 62", "Gomti Nagar", "MG Road", "Civil Lines"};
         String[] bhanixLoanAmounts = {"100000", "150000", "200000", "250000"};
+        String[] businessTurnovers = {"1Cr & above", "50 - 1Cr", "25-50 Lac", "10-25 Lac", "5-10 Lac"};
+        String[] propertyOwnerships = {"Owned", "Rented"};
+        String[] businessTypes = {"Limited Liability Partnership", "Partnership/LLP", "Private Limited", "Proprietorship"};
+        String[] gstNumbers = {"09BMWPM9773R1Z5", "27BMWPM9773R1Z5", "07BMWPM9773R1Z5", "29BMWPM9773R1Z5"};
 
         try (Workbook workbook = new XSSFWorkbook()) {
             Sheet sheet = workbook.createSheet("Users");
@@ -207,6 +212,10 @@ public class ExcelUtils {
                 row.createCell(44).setCellValue(localities[i % localities.length]);
                 row.createCell(45).setCellValue("H.No. " + (101 + i) + ", Sector 15");
                 row.createCell(46).setCellValue(bhanixLoanAmounts[i % bhanixLoanAmounts.length]);
+                row.createCell(47).setCellValue(businessTurnovers[i % businessTurnovers.length]);
+                row.createCell(48).setCellValue(propertyOwnerships[i % propertyOwnerships.length]);
+                row.createCell(49).setCellValue(businessTypes[i % businessTypes.length]);
+                row.createCell(50).setCellValue(gstNumbers[i % gstNumbers.length]);
             }
 
             for (int c = 0; c < headers.length; c++) {
