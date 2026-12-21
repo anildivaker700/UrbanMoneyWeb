@@ -1080,3 +1080,104 @@
 2026-12-21 14:15:09.026 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
 2026-12-21 14:15:09.026 [main] INFO  utils.BaseTest1 - Browser closed after test: test15_VerifyPanAndMobileVerifiedBadgesAndLocking
 2026-12-21 14:15:09.854 [main] INFO  utils.ExtentTestListener - Extent report flushed. Suite: Prefr Personal Loan Tests
+2026-12-21 14:22:41.272 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:22:41.309 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:23:43.582 [main] WARN  utils.BaseTest1 - Test FAILED: inspectPayMeJourney
+2026-12-21 14:23:44.574 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:23:44.575 [main] INFO  utils.BaseTest1 - Browser closed after test: inspectPayMeJourney
+2026-12-21 14:24:49.868 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:24:49.889 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:25:33.035 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:25:33.035 [main] INFO  utils.BaseTest1 - Browser closed after test: inspectPayMeJourney
+2026-12-21 14:26:34.933 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:26:34.958 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:27:08.692 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:27:08.692 [main] INFO  utils.BaseTest1 - Browser closed after test: inspectPayMeStep2
+2026-12-21 14:31:35.378 [main] WARN  org.testng.TestNG - Ignoring duplicate listener : io.qameta.allure.testng.AllureTestNg
+2026-12-21 14:31:35.398 [main] WARN  org.testng.TestNG - Ignoring duplicate listener : io.qameta.allure.testng.AllureTestNg
+2026-12-21 14:31:35.400 [main] WARN  org.testng.TestNG - Ignoring duplicate listener : io.qameta.allure.testng.AllureTestNg
+2026-12-21 14:31:46.979 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:31:46.979 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:31:47.527 [main] INFO  utils.ExtentTestListener - Test started: test01_VerifyLenderTabDiscoveryAndStep1UI
+2026-12-21 14:32:05.017 [main] INFO  utils.ExtentTestListener - Test PASSED: test01_VerifyLenderTabDiscoveryAndStep1UI
+2026-12-21 14:32:07.416 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:32:07.416 [main] INFO  utils.BaseTest1 - Browser closed after test: test01_VerifyLenderTabDiscoveryAndStep1UI
+2026-12-21 14:32:13.936 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:32:13.936 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:32:13.948 [main] INFO  utils.ExtentTestListener - Test started: test02_VerifyStep1BlankSubmissionBlocked
+2026-12-21 14:32:26.828 [main] INFO  utils.ExtentTestListener - Test PASSED: test02_VerifyStep1BlankSubmissionBlocked
+2026-12-21 14:32:29.931 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:32:29.932 [main] INFO  utils.BaseTest1 - Browser closed after test: test02_VerifyStep1BlankSubmissionBlocked
+2026-12-21 14:32:36.315 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:32:36.315 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:32:36.330 [main] INFO  utils.ExtentTestListener - Test started: test03_VerifyPanValidBureauPrefill
+2026-12-21 14:32:47.412 [main] INFO  utils.ExtentTestListener - Test PASSED: test03_VerifyPanValidBureauPrefill
+2026-12-21 14:32:50.142 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:32:50.143 [main] INFO  utils.BaseTest1 - Browser closed after test: test03_VerifyPanValidBureauPrefill
+2026-12-21 14:32:56.590 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:32:56.590 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:32:56.598 [main] INFO  utils.ExtentTestListener - Test started: test04_VerifyPanInvalidFormatsAndManualFallback
+2026-12-21 14:33:46.652 [main] INFO  utils.ExtentTestListener - Test PASSED: test04_VerifyPanInvalidFormatsAndManualFallback
+2026-12-21 14:33:47.468 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:33:47.469 [main] INFO  utils.BaseTest1 - Browser closed after test: test04_VerifyPanInvalidFormatsAndManualFallback
+2026-12-21 14:33:55.296 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:33:55.296 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:33:55.310 [main] INFO  utils.ExtentTestListener - Test started: test05_VerifyFirstNameAndLastNameValidations
+2026-12-21 14:34:08.314 [main] INFO  utils.ExtentTestListener - Test PASSED: test05_VerifyFirstNameAndLastNameValidations
+2026-12-21 14:34:11.183 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:34:11.183 [main] INFO  utils.BaseTest1 - Browser closed after test: test05_VerifyFirstNameAndLastNameValidations
+2026-12-21 14:34:19.669 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:34:19.670 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:34:19.717 [main] INFO  utils.ExtentTestListener - Test started: test06_VerifyMobileNumberValidationsAndOtpPopup
+2026-12-21 14:34:33.019 [main] INFO  utils.ExtentTestListener - Test PASSED: test06_VerifyMobileNumberValidationsAndOtpPopup
+2026-12-21 14:34:39.667 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:34:39.668 [main] INFO  utils.BaseTest1 - Browser closed after test: test06_VerifyMobileNumberValidationsAndOtpPopup
+2026-12-21 14:34:47.633 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:34:47.633 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:34:47.645 [main] INFO  utils.ExtentTestListener - Test started: test07_VerifyInvalidOtpRejectedAndValidOtpVerified
+2026-12-21 14:35:01.431 [main] INFO  utils.ExtentTestListener - Test PASSED: test07_VerifyInvalidOtpRejectedAndValidOtpVerified
+2026-12-21 14:35:05.740 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:35:05.740 [main] INFO  utils.BaseTest1 - Browser closed after test: test07_VerifyInvalidOtpRejectedAndValidOtpVerified
+2026-12-21 14:35:12.377 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:35:12.377 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:35:12.389 [main] INFO  utils.ExtentTestListener - Test started: test08_VerifyEmailAddressValidations
+2026-12-21 14:35:35.754 [main] INFO  utils.ExtentTestListener - Test PASSED: test08_VerifyEmailAddressValidations
+2026-12-21 14:35:36.827 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:35:36.827 [main] INFO  utils.BaseTest1 - Browser closed after test: test08_VerifyEmailAddressValidations
+2026-12-21 14:35:46.348 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:35:46.348 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:35:46.363 [main] INFO  utils.ExtentTestListener - Test started: test09_VerifyStep1ToStep2NavigationAndUI
+2026-12-21 14:36:02.904 [main] INFO  utils.ExtentTestListener - Test PASSED: test09_VerifyStep1ToStep2NavigationAndUI
+2026-12-21 14:36:06.285 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:36:06.285 [main] INFO  utils.BaseTest1 - Browser closed after test: test09_VerifyStep1ToStep2NavigationAndUI
+2026-12-21 14:36:16.705 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:36:16.706 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:36:16.727 [main] INFO  utils.ExtentTestListener - Test started: test10_VerifyStep2BlankEmploymentTypeBlocked
+2026-12-21 14:36:36.255 [main] INFO  utils.ExtentTestListener - Test PASSED: test10_VerifyStep2BlankEmploymentTypeBlocked
+2026-12-21 14:36:38.008 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:36:38.014 [main] INFO  utils.BaseTest1 - Browser closed after test: test10_VerifyStep2BlankEmploymentTypeBlocked
+2026-12-21 14:36:53.285 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:36:53.285 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:36:53.754 [main] INFO  utils.ExtentTestListener - Test started: test11_VerifyEmploymentTypeDropdownOptionsAndSwitching
+2026-12-21 14:37:21.978 [main] INFO  utils.ExtentTestListener - Test PASSED: test11_VerifyEmploymentTypeDropdownOptionsAndSwitching
+2026-12-21 14:37:23.819 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:37:23.819 [main] INFO  utils.BaseTest1 - Browser closed after test: test11_VerifyEmploymentTypeDropdownOptionsAndSwitching
+2026-12-21 14:37:32.859 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:37:32.860 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:37:32.869 [main] INFO  utils.ExtentTestListener - Test started: test12_VerifyStep2BackNavigationAndDataPersistence
+2026-12-21 14:37:47.723 [main] INFO  utils.ExtentTestListener - Test PASSED: test12_VerifyStep2BackNavigationAndDataPersistence
+2026-12-21 14:37:48.544 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:37:48.544 [main] INFO  utils.BaseTest1 - Browser closed after test: test12_VerifyStep2BackNavigationAndDataPersistence
+2026-12-21 14:37:55.044 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:37:55.044 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:37:55.079 [main] INFO  utils.ExtentTestListener - Test started: test13_VerifyEndToEndSubmissionSalaried
+2026-12-21 14:38:17.590 [main] INFO  utils.ExtentTestListener - Test PASSED: test13_VerifyEndToEndSubmissionSalaried
+2026-12-21 14:38:18.399 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:38:18.399 [main] INFO  utils.BaseTest1 - Browser closed after test: test13_VerifyEndToEndSubmissionSalaried
+2026-12-21 14:38:26.588 [main] DEBUG utils.DriverManager - WebDriver set for thread: main
+2026-12-21 14:38:26.589 [main] INFO  utils.BaseTest1 - Browser 'chrome' started — env: prod, url: https://uat.urbanmoney.com/
+2026-12-21 14:38:26.607 [main] INFO  utils.ExtentTestListener - Test started: test14_VerifyDirectUrlReloadAndSelfEmployedSubmission
+2026-12-21 14:38:48.292 [main] INFO  utils.ExtentTestListener - Test PASSED: test14_VerifyDirectUrlReloadAndSelfEmployedSubmission
+2026-12-21 14:38:50.152 [main] DEBUG utils.DriverManager - WebDriver quit for thread: main
+2026-12-21 14:38:50.153 [main] INFO  utils.BaseTest1 - Browser closed after test: test14_VerifyDirectUrlReloadAndSelfEmployedSubmission
+2026-12-21 14:38:51.756 [main] INFO  utils.ExtentTestListener - Extent report flushed. Suite: PayMe Personal Loan Tests
