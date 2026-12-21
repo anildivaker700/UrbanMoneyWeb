@@ -12,6 +12,7 @@ urbanMoney\mutualfunds\MutualFundCategoriesPage.class
 urbanMoney\calculators\CalculatorHubPage.class
 urbanMoney\personalLoanJourney\AdityaBirlaFinancePersonalLoanPage.class
 urbanMoney\mutualfunds\ExploreMutualFundsPage.class
+urbanMoney\personalLoanJourney\PrivoPersonalLoanPage.class
 urbanMoney\mutualfunds\AllMfCalculatorsPage.class
 urbanMoney\mutualfunds\SmallCapFundsPage.class
 urbanMoney\BusinessLoanPage.class
@@ -42,6 +43,7 @@ urbanMoney\personalLoanJourney\TataCapitalPersonalLoanPage.class
 urbanMoney\mutualfunds\MutualFundGuidesPage.class
 urbanMoney\creditcards\KiwiCreditCardPage.class
 urbanMoney\calculators\HomeLoanPrePaymentCalculatorPage.class
+urbanMoney\personalLoanJourney\IncredFinancialServicesPersonalLoanPage.class
 urbanMoney\personalLoanJourney\UnitySmallFinancePersonalLoanPage.class
 urbanMoney\calculators\EducationLoanEmiCalculatorPage.class
 urbanMoney\CommercialVehicleLoanPage.class
@@ -64,6 +66,7 @@ urbanMoney\calculators\HomeLoanEmiCalculatorPage.class
 urbanMoney\personalLoanJourney\HdfcBankPersonalLoanPage.class
 urbanMoney\mutualfunds\MutualFundSectorsPage.class
 urbanMoney\calculators\BaseCalculatorPage.class
+urbanMoney\personalLoanJourney\BhanixFinancePersonalLoanPage.class
 urbanMoney\calculators\PersonalLoanPrePaymentCalculatorPage.class
 urbanMoney\personalLoanJourney\FatakPayPersonalLoanPage.class
 urbanMoney\personalLoanJourney\LtFinancePersonalLoanPage.class

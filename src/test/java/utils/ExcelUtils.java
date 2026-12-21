@@ -75,7 +75,9 @@ public class ExcelUtils {
                 "WorkExpMonths", "OfficeEmail", "RmSearchName", "RmMobile",
                 "RmBranch", "RmEmployeeCode", "TenureMonths",
                 "AddressLine2", "EmployerIndustry", "CompanyType", "TataLoanPurpose", "TataPincode",
-                "MotherFirstName", "MotherLastName"
+                "MotherFirstName", "MotherLastName",
+                "AadharNumber", "AddressType", "WorkExpYears",
+                "ModeOfSalary", "Locality", "ShortAddress", "BhanixLoanAmount"
         };
         String[] firstNames = {
                 "Abhi", "Rahul", "Priya", "Ananya", "Rohan", "Sneha", "Vikram", "Neha", "Amit", "Pooja",
@@ -126,6 +128,11 @@ public class ExcelUtils {
         String[] companyTypes = {"Private Limited", "Public Limited Company", "Partnership", "Proprietorship", "Trust"};
         String[] tataLoanPurposes = {"Home Renovation", "Education Purpose", "Marriage", "Medical Expense", "Vacation"};
         String[] motherFirstNames = {"Sunita", "Anita", "Kavita", "Rekha", "Meena"};
+        String[] addressTypes = {"PERMANENT", "PRESENT"};
+        String[] workExpYears = {"2", "3", "4", "5"};
+        String[] modesOfSalary = {"Bank Transfer", "Cash", "Cheque"};
+        String[] localities = {"Indira Nagar", "Sector 62", "Gomti Nagar", "MG Road", "Civil Lines"};
+        String[] bhanixLoanAmounts = {"100000", "150000", "200000", "250000"};
 
         try (Workbook workbook = new XSSFWorkbook()) {
             Sheet sheet = workbook.createSheet("Users");
@@ -193,6 +200,13 @@ public class ExcelUtils {
                 row.createCell(37).setCellValue("122001");
                 row.createCell(38).setCellValue(motherFirstNames[i % motherFirstNames.length]);
                 row.createCell(39).setCellValue(ln);
+                row.createCell(40).setCellValue("234567890" + String.format("%03d", 100 + i));
+                row.createCell(41).setCellValue(addressTypes[i % addressTypes.length]);
+                row.createCell(42).setCellValue(workExpYears[i % workExpYears.length]);
+                row.createCell(43).setCellValue(modesOfSalary[i % modesOfSalary.length]);
+                row.createCell(44).setCellValue(localities[i % localities.length]);
+                row.createCell(45).setCellValue("H.No. " + (101 + i) + ", Sector 15");
+                row.createCell(46).setCellValue(bhanixLoanAmounts[i % bhanixLoanAmounts.length]);
             }
 
             for (int c = 0; c < headers.length; c++) {

@@ -2,6 +2,7 @@ package urbanMoney.personalLoanJourney;
 
 import org.openqa.selenium.By;
 import org.openqa.selenium.JavascriptExecutor;
+import org.openqa.selenium.TimeoutException;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.interactions.Actions;
@@ -41,16 +42,19 @@ public class PersonalLoanLenderNavigator {
         driver.get(HOMEPAGE_URL);
         wait.until(d -> "complete".equals(((JavascriptExecutor) d).executeScript("return document.readyState")));
 
-        // 1. Hover Products & Offers
-        WebElement menu = wait.until(ExpectedConditions.visibilityOfElementLocated(PRODUCTS_OFFERS_MENU));
-        new Actions(driver).moveToElement(menu).perform();
-        pause(800);
+        // 1. Hover Products & Offers -> Click Personal Loan (with fallback to /personal-loan if homepage header is slow)
+        try {
+            WebElement menu = wait.until(ExpectedConditions.visibilityOfElementLocated(PRODUCTS_OFFERS_MENU));
+            new Actions(driver).moveToElement(menu).perform();
+            pause(800);
 
-        // 2. Click Personal Loan
-        List<WebElement> plLinks = driver.findElements(PERSONAL_LOAN_MENU_LINK);
-        if (!plLinks.isEmpty() && plLinks.get(0).isDisplayed()) {
-            PageUtils.safeClick(driver, plLinks.get(0));
-        } else {
+            List<WebElement> plLinks = driver.findElements(PERSONAL_LOAN_MENU_LINK);
+            if (!plLinks.isEmpty() && plLinks.get(0).isDisplayed()) {
+                PageUtils.safeClick(driver, plLinks.get(0));
+            } else {
+                driver.get("https://uat.urbanmoney.com/personal-loan");
+            }
+        } catch (TimeoutException e) {
             driver.get("https://uat.urbanmoney.com/personal-loan");
         }
         wait.until(ExpectedConditions.urlContains("/personal-loan"));
